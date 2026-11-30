@@ -81,7 +81,7 @@
 1. Arduino IDE のデバッガを使用するため、追加でデバッガの接続は不要とする。<br>
 
 ### 6.2 デバッグの開始
-本節では Arduino IDE のデバッガを使ったデバッグの開始を行う。
+この節では、 Arduino IDE のデバッガを使ったデバッグの開始を行う。
 1. Arduino IDE の画面上部の「スケッチ」タブを押下する。<br>
 <img src="./images/u2_debug_sketch.png" width=40%><br>
 
