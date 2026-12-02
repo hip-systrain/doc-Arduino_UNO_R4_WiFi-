@@ -296,17 +296,17 @@ LED を0.5秒ごと点滅させるプログラム。<br>
 
   1. スケッチを次のコードに書き換える。<br>
       ```c
-      const int digitalOutPin = LED_BUILTIN;
+      const int ledPin = LED_BUILTIN;    // ボードに標準搭載されているLEDのピン番号
 
       void setup() {
-        pinMode(digitalOutPin, OUTPUT); // LED_BUILTINを出力モードに設定
+        pinMode(ledPin, OUTPUT);   // LED_BUILTINを出力モードに設定
       }
 
       void loop() {
-        digitalWrite(digitalOutPin, HIGH); // LEDを点灯(HIGHは電圧を5Vにする)   
-        delay(500);                        // 0.5秒間(500ms)待つ
-        digitalWrite(digitalOutPin, LOW);  // LEDを消灯(LOWは電圧を0Vにする)
-        delay(500);                        // 0.5秒間(500ms)待つ
+        digitalWrite(ledPin, HIGH);    // LEDを点灯(HIGHは電圧を5Vにする)   
+        delay(500);                    // 0.5秒間(500ms)待つ
+        digitalWrite(ledPin, LOW);     // LEDを消灯(LOWは電圧を0Vにする)
+        delay(500);                    // 0.5秒間(500ms)待つ
       }
       ```
 
@@ -340,20 +340,20 @@ LED を0.5秒ごと点滅させるプログラム。<br>
 
   1. スケッチを次のコードに書き換える。<br>
       ```c
-      const int digitalInPin = D2;
-      const int digitalOutPin = LED_BUILTIN;
-
+      const int buttonPin = D2;         // ボタン入力を受け付けるピン番号
+      const int ledPin = LED_BUILTIN;   // ボードに標準搭載されているLEDのピン番号
+      
       void setup() {
-        pinMode(digitalInPin, INPUT_PULLUP); // D2を入力モード(内部プルアップ抵抗有効)に設定
-        pinMode(digitalOutPin, OUTPUT);      // LED_BUILTINを出力モードに設定
+        pinMode(buttonPin, INPUT_PULLUP);   // D2を入力モード(内部プルアップ抵抗有効)に設定
+        pinMode(ledPin, OUTPUT);            // LED_BUILTINを出力モードに設定
       }
-
+      
       void loop() {
-        if(digitalRead(digitalInPin) == LOW) { // ボタンが押されている
-          digitalWrite(digitalOutPin, HIGH);   // LEDを点灯(HIGHは電圧を5Vにする)  
+        if(digitalRead(buttonPin) == LOW) {   // ボタンが押されている
+          digitalWrite(ledPin, HIGH);         // LEDを点灯(HIGHは電圧を5Vにする)  
         }
-        else {                                 // ボタンが押されていない
-          digitalWrite(digitalOutPin, LOW);    // LEDを消灯(LOWは電圧を0Vにする)
+        else {                                // ボタンが押されていない
+          digitalWrite(ledPin, LOW);          // LEDを消灯(LOWは電圧を0Vにする)
         }
       }
       ```
@@ -396,30 +396,27 @@ LED を0.5秒ごと点滅させるプログラム。<br>
 
   1. スケッチを次のコードに書き換える。<br>
       ```c
-      const int digitalInPin = D2;
-      const int digitalOutPin = LED_BUILTIN;
-      bool btnPush = false;
-      int count = 0;
+      const int buttonPin = D2;     // ボタン入力を受け付けるピン番号ピン番号
+      int buttonState = HIGH;       // 今のボタンの状態
+      int lastButtonState = HIGH;   // 前回のボタンの状態
+      int pushCount = 0;            // ボタンが押された回数のカウント
 
       void setup() {
-        Serial.begin(9600);                  // シリアル通信速度を9600bpsに設定
-        pinMode(digitalInPin, INPUT_PULLUP); // D2を入力モード(内部プルアップ抵抗有効)に設定
-        pinMode(digitalOutPin, OUTPUT);      // LED_BUILTINを出力モードに設定
+        Serial.begin(9600);                 // シリアル通信速度を9600bpsに設定
+        pinMode(buttonPin, INPUT_PULLUP);   // 押していないときの状態をLOWに固定
       }
 
       void loop() {
-        if(digitalRead(digitalInPin) == LOW) {   // ボタンが押されている
-          btnPush = true;                        // ボタン押下フラグをtrue
-        }
-        else {                                   // ボタンが押されていない
-          if (btnPush) {                         // ボタンを押してから離した
-            count++;                             // ボタンを押した回数をカウントアップ
-            Serial.print("ボタンを押した回数： "); // "ボタンを押した回数： "という文字列をシリアル出力する
-            Serial.println(count, DEC);          // ボタンが押した回数を10進数シリアル出力する
-            btnPush = false;                     // ボタン押下フラグをfalse
+        buttonState = digitalRead(buttonPin);       // ボタン入力を受け付ける
+        if(buttonState == LOW){                     // ボタンが押されているなら
+          if(buttonState != lastButtonState){       // ボタンの状態が前回と異なるなら
+            pushCount++;                            // pushCountを+1する
+            Serial.print("ボタンを押した回数： ");    // "ボタンを押した回数： "という文字列をシリアル出力する
+            Serial.println(pushCount, DEC);         // pushCountを10進数でシリアル出力する
           }
         }
-        delay(50); // 0.05秒間(50ms)待つ
+        lastButtonState = buttonState;              // 前回のボタン状態を保持
+        delay(10);                                  // ボタンのチャタリング対策として0.01秒間(10ms)待つ
       }
       ```
 
@@ -453,67 +450,68 @@ LED を0.5秒ごと点滅させるプログラム。<br>
 
   1. スケッチを次のコードに書き換える。<br>
       ```c
-      #include <FspTimer.h>
-
-      const int digitalOutPin = LED_BUILTIN;
-      bool interrupt = false;
-
-      FspTimer timer;
-
-      void timerCallback(timer_callback_args_t *p_args) // タイマ割り込みのコールバック関数
+      #include <FspTimer.h>   // タイマ割り込みに必要
+      
+      const int ledPin = LED_BUILTIN;   // ボードに標準搭載されているLEDのピン番号
+      bool interrupt = false;           // 割り込みフラグ
+      
+      FspTimer timer;   // FspTimerクラスのオブジェクト化
+      
+      void timerCallback(timer_callback_args_t *p_args)   // タイマ割り込みのコールバック関数
       {
-        interrupt = true; // 割り込みフラグをtrue
+        interrupt = true;   // 割り込みフラグをtrue
       }
-
+      
       void setup() {
-        pinMode(digitalOutPin, OUTPUT); // LED_BUILTINを出力モードに設定
-
-        uint8_t timerType;
-        int8_t channel;
-        bool result;
-
-        channel = FspTimer::get_available_timer(timerType);  // 使用可能なタイマとチャンネル番号を取得
-        if (channel < 0) {                                   // 取得失敗
+        pinMode(ledPin, OUTPUT);    // LED_BUILTINを出力モードに設定
+      
+        uint8_t timerType;      // タイマの種類
+        int8_t timerChannel;    // タイマのチャンネル番号
+        bool result;            // 各処理の成功・失敗
+      
+        timerChannel = FspTimer::get_available_timer(timerType);    // 使用可能なタイマとチャンネル番号を取得
+        if (timerChannel < 0) {                                     // 取得失敗
           return;
         }
-
-        result = timer.begin(
-            TIMER_MODE_PERIODIC,
-            timerType, 
-            channel,
-            1.0,
-            50.0,
-            timerCallback
-        ); // タイマ設定(1秒周期で動作)
-        if (result == false) { // 取得失敗
+      
+        result = timer.begin(       // タイマ設定(1秒周期で動作)
+            TIMER_MODE_PERIODIC,    // 周期的に動作するモード
+            timerType,              // 使用するタイマの種類
+            timerChannel,           // 使用するチャンネル番号
+            1.0,                    // タイマの周波数
+            50.0,                   // デューティ比
+            timerCallback           // 割り込み時に呼び出す関数
+        );
+      
+        if (result == false) {    // 取得失敗
           return;
         }
                 
-        result = timer.setup_overflow_irq(); // 割り込み優先度設定
-        if (result == false) {               // 設定失敗
+        result = timer.setup_overflow_irq();    // 割り込み優先度設定
+        if (result == false) {                  // 設定失敗
           return;
         }
             
-        result = timer.open(); // タイマオープン
-        if (result == false) { // オープン失敗
+        result = timer.open();    // タイマオープン
+        if (result == false) {    // オープン失敗
           return;
         }
-
-        result = timer.start(); // タイマ開始
-        if (result == false) {  // 開始失敗
+      
+        result = timer.start();   // タイマ開始
+        if (result == false) {    // 開始失敗
           return;
         }
       }
-
+      
       void loop() {
-        if (interrupt) {     // タイマ割り込み発生
-          interrupt = false; // 割り込みフラグをfalse
-
-          if(digitalRead(digitalOutPin) == HIGH) { // LEDが点灯している
-            digitalWrite(digitalOutPin, LOW);      // LEDを消灯(LOWは電圧を0Vにする)
+        if (interrupt) {        // タイマ割り込み発生
+          interrupt = false;    // 割り込みフラグをfalse
+      
+          if(digitalRead(ledPin) == HIGH) {   // LEDが点灯している
+            digitalWrite(ledPin, LOW);        // LEDを消灯(LOWは電圧を0Vにする)
           }
-          else {                                   // LEDが消灯している
-            digitalWrite(digitalOutPin, HIGH);     // LEDを点灯(HIGHは電圧を5Vにする)
+          else {                          // LEDが消灯している
+            digitalWrite(ledPin, HIGH);   // LEDを点灯(HIGHは電圧を5Vにする)
           }
         }
       }
