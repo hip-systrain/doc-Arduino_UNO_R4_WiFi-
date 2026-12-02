@@ -585,7 +585,7 @@ LED を 0.5 秒ごと点滅させるプログラム。<br>
 ### 5.2 題材5:複数タスク
 この節では、複数タスクのプログラムを実装する。<br>
 - **作るもの**<br>
-LED を 0.5 秒ごと点滅させながらボタンを押した回数をカウントするプログラム。<br>
+LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカウントするプログラム。<br>
 - **配線**<br>
   1. ボードの D2 と GND (画像の赤枠部分)にジャンパワイヤを配線してボタンを接続する。<br>
   <img src="./images/u2_cording_wiring.png" width=30%><br>
@@ -681,13 +681,13 @@ LED を 0.5 秒ごと点滅させながらボタンを押した回数をカウ�
   <img src="./images/u2_cording_led.png" width=30%><br>
   1. シリアルモニタを確認する。<br>
   <img src="./images/u2_cording_serial.png" width=60%><br>
-  1. ボードに接続したボタンを押す。<br>
-      > 確認: LED が 0.5 秒ごとに点滅しながら、ボタンを押した回数がシリアルモニタに表示されることが確認できる。<br>
+  1. ボードに接続したボタンを押下する。<br>
+      > 確認: LED が 0.5 秒ごとに点滅しながら、ボタンを押下した回数がシリアルモニタに表示されることが確認できる。<br>
 
 ### 5.3 題材6:タスク間通信
 この節では、タスク間通信のプログラムを実装する。<br>
 - **作るもの**<br>
-0.5 秒間隔で点滅している LED を、ボタンを押すことで 0.1 秒間隔の点滅に切り替えるプログラム。<br>
+0.5 秒間隔で点滅している LED を、ボタンを押下することで 0.1 秒間隔の点滅に切り替えるプログラム。<br>
 - **配線**<br>
   1. ボードの D2 と GND (画像の赤枠部分)にジャンパワイヤを配線してボタンを接続する。<br>
   <img src="./images/u2_cording_wiring.png" width=30%><br>
@@ -706,21 +706,21 @@ LED を 0.5 秒ごと点滅させながらボタンを押した回数をカウ�
   1. スケッチを次のコードに書き換える。<br>
       ```c
       #include <Arduino_FreeRTOS.h>    // FreeRTOSを使うために必要
-
+      
       QueueHandle_t blinkQueue;    // キューのハンドルを取得
-
+      
       void ButtonTask(void *pvParameters);    // ButtonTask関数の宣言
       void LedTask(void *pvParameters);       // LedTask関数の宣言
-
+      
       const int buttonPin = D2;         // ボタン入力を受け付けるピン番号
       const int ledPin = LED_BUILTIN;   // ボードに標準搭載されているLEDのピン番号
-
+      
       void setup() {
         blinkQueue = xQueueCreate(1, sizeof(int));   // int型が1つ入るキューを作成
-
+      
         pinMode(buttonPin, INPUT_PULLUP);   // D2を入力モード(内部プルアップ抵抗有効)に設定
         pinMode(ledPin, OUTPUT);            // LED_BUILTINを出力モードに設定
-
+      
         xTaskCreate(      // タスクを作る
           ButtonTask,     // 関数名を指定
           "ButtonTask",   // タスクの名前
@@ -729,7 +729,7 @@ LED を 0.5 秒ごと点滅させながらボタンを押した回数をカウ�
           2,              // タスクの優先度
           NULL            // 作成したハンドルの格納場所
         );
-
+      
         xTaskCreate(      // タスクを作る
           LedTask,        // 関数名を指定
           "LedTask",      // タスクの名前
@@ -738,58 +738,58 @@ LED を 0.5 秒ごと点滅させながらボタンを押した回数をカウ�
           1,              // タスクの優先度
           NULL            // 作成したハンドルの格納場所
         );  
-
+      
         vTaskStartScheduler();    // タスクを実行
       }
-
+      
       void loop(){
           // 使用しない
       }
-
+      
       void ButtonTask(void *pvParameters){    // ボタンの押下でLEDの点滅間隔を変更する関数
-        int button_state = HIGH;
-        int last_button_state = HIGH;
-        int blink_mode = 0;
-
+        int buttonState = HIGH;       // 今のボタンの状態
+        int lastButtonState = HIGH;   // 前回のボタンの状態
+        int blink_mode = 0;           // 点滅間隔
+      
         while(1){
-          button_state = digitalRead(buttonPin);    // ボタンの状態を取得
-          if(button_state == LOW){                  // ボタンが押されていたら
-            if(last_button_state == HIGH){          // 前回のボタンの状態がHIGHだったら
-              if(blink_mode == 0){                  // 点滅の間隔を切り替える
-                blink_mode = 1;
+          buttonState = digitalRead(buttonPin);   // ボタンの状態を取得
+          if(buttonState == LOW){                 // ボタンが押されていたら
+            if(lastButtonState == HIGH){          // 前回のボタンの状態がHIGHだったら
+              if(blink_mode == 0){                // 点滅の間隔を切り替える
+                blink_mode = 1;                   // 前回が0だったら1に切り替え
               }else{
-                blink_mode = 0;
+                blink_mode = 0;                   // 前回が1だったら0に切り替え
               }
             }
           }
-
+      
           xQueueSend(blinkQueue, &blink_mode, 0);   // 点滅間隔を送る
-          last_button_state = button_state;         // 今回のボタンの状態を保持
-
-          vTaskDelay(pdMS_TO_TICKS(10));            // タスクを待ち状態にする
+          lastButtonState = buttonState;            // 今回のボタンの状態を保持
+      
+          vTaskDelay(pdMS_TO_TICKS(10));    // タスクを待ち状態にする
         }
       }
-
+      
       void LedTask(void *pvParameters){   // LEDを点滅させる関数
-        int blink_mode = 0;
-        int led_time = 500;
-        int led_state = LOW;
-
+        int blink_mode = 0;     // 点滅間隔
+        int led_time = 500;     // 点灯と消灯の時間
+        int led_state = LOW;    // LEDの状態
+      
         while(1){
           xQueueReceive(blinkQueue, &blink_mode, 0);    // 送られた点滅間隔を受け取る
-
+      
           if (blink_mode == 0){     // 受け取った点滅間隔から待ち時間を定める
-            led_time = 500;
+            led_time = 500;         // 点滅間隔が0なら500ミリ秒
           }else{
-            led_time = 100;
+            led_time = 100;         // 点滅間隔が1なら100ミリ秒
           }
-
+      
           if (led_state == HIGH){   // LEDの状態を切り替える
-            led_state = LOW;
+            led_state = LOW;        // 前回がHIGHならLOWに切り替え
           }else{
-            led_state = HIGH;
+            led_state = HIGH;       // 前回がLOWならHIGHに切り替え
           }
-
+      
           digitalWrite(ledPin, led_state);        // LEDを点灯消灯させる
           vTaskDelay(pdMS_TO_TICKS(led_time));    // 定めた時間待機する
         }
@@ -808,7 +808,7 @@ LED を 0.5 秒ごと点滅させながらボタンを押した回数をカウ�
   1. Arduino UNO R4 WiFi の LED (画像の赤枠)を確認する。<br>
   <img src="./images/u2_cording_led.png" width=30%><br>
 
-  1. ボードに接続したボタンを押す。<br>
+  1. ボードに接続したボタンを押下する。<br>
       > 確認: LED の点滅間隔が 0.5 秒から 0.1 秒に切り替わることが確認できる。<br>
 
 ## 6. デバッグ
