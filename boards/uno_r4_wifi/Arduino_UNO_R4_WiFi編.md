@@ -857,7 +857,7 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
 2. 画面左上部の「デバッグの開始」ボタンを押下する。<br>
 <img src="./images/u2_debug_startdebug.png" width=40%><br>
 
-3. 画面左部の「デバッグ」タブからステップオーバーボタンを押下する。<br>
+3. 画面左部の「デバッグ」タブから「ステップオーバー」ボタンを押下する。<br>
 <img src="./images/u2_debug_stepover.png" width=40%><br>
 
 > 確認：ブレークポイントを付与した箇所で実行が止まり、手順3.で次の行が実行されることが確認できる。<br>
@@ -876,16 +876,16 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
 4. 画面左側の「デバッグ」タブから「変数」タブを押下する。<br>
 <img src="./images/u2_debug_variable.png" width=40%><br>
 
-5. 「変数」タブ内の「Local」タブを押すことで、実行中の関数内のローカル変数を確認する。<br>
+5. 「変数」タブ内の「Local」タブを押下することで、実行中の関数内のローカル変数を確認する。<br>
 <img src="./images/u2_debug_local.png" width=40%><br>
 
-6. 「変数」タブ内の「Global」タブを押すことで、グローバル変数を確認する。<br>
+6. 「変数」タブ内の「Global」タブを押下することで、グローバル変数を確認する。<br>
 <img src="./images/u2_debug_global.png" width=40%><br>
 
-7. 「変数」タブ内の「Static」タブを押すことで、Static変数を確認する。<br>
+7. 「変数」タブ内の「Static」タブを押下することで、Static変数を確認する。<br>
 <img src="./images/u2_debug_static.png" width=40%><br>
 
-8. 「変数」タブ内の「Registers」タブを押すことで、レジスタを確認する。<br>
+8. 「変数」タブ内の「Registers」タブを押下することで、レジスタを確認する。<br>
 <img src="./images/u2_debug_register.png" width=40%><br>
 
 > 確認：変数・メモリ・レジスタを確認することができる。<br>
@@ -895,112 +895,111 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
 この節では、シリアル出力によるデバッグを行う。<br>
 今回は「5.3 題材6」のコードをもとに、実行がどこまで進んでいるかをSerial関数で確認する。
 1. 題材6のコードを以下のように書き換える。
-    ```c
-    #include <Arduino_FreeRTOS.h>    // FreeRTOSを使うために必要
+      ```c
+      #include <Arduino_FreeRTOS.h>    // FreeRTOSを使うために必要
 
-    QueueHandle_t blinkQueue;    // キューのハンドルを取得
+      QueueHandle_t blinkQueue;    // キューのハンドルを取得
 
-    void ButtonTask(void *pvParameters);    // ButtonTask関数の宣言
-    void LedTask(void *pvParameters);       // LedTask関数の宣言
+      void ButtonTask(void *pvParameters);    // ButtonTask関数の宣言
+      void LedTask(void *pvParameters);       // LedTask関数の宣言
 
-    const int digitalInPin = D2;
-    const int digitalOutPin = LED_BUILTIN;
-    const int boud = 9600;
+      const int buttonPin = D2;         // ボタン入力を受け付けるピン番号
+      const int ledPin = LED_BUILTIN;   // ボードに標準搭載されているLEDのピン番号
 
-    void setup() {
-      Serial.begin(boud);
-      delay(1000);
-      Serial.println("start setup");
+      void setup() {
+        Serial.begin(9600);               // シリアル通信速度を9600bpsに設定
+        delay(1000);                       // シリアル通信の接続を1秒間(1000ms)待つ
+        Serial.println("start setup");    // デバッグ文
 
-      blinkQueue = xQueueCreate(1, sizeof(int));   // int型が1つ入るキューを作成
+        blinkQueue = xQueueCreate(1, sizeof(int));   // int型が1つ入るキューを作成
 
-      pinMode(digitalInPin, INPUT_PULLUP);    // D2を入力モード(内部プルアップ抵抗有効)に設定
-      pinMode(digitalOutPin, OUTPUT);         // LED_BUILTINを出力モードに設定
+        pinMode(buttonPin, INPUT_PULLUP);   // D2を入力モード(内部プルアップ抵抗有効)に設定
+        pinMode(ledPin, OUTPUT);            // LED_BUILTINを出力モードに設定
 
-      xTaskCreate(      // タスクを作る
-        ButtonTask,     // 関数名を指定
-        "ButtonTask",   // タスクの名前
-        128,            // タスクのスタックサイズ
-        NULL,           // タスクに渡す引数
-        2,              // タスクの優先度
-        NULL            // 作成したハンドルの格納場所
-      );
+        xTaskCreate(      // タスクを作る
+          ButtonTask,     // 関数名を指定
+          "ButtonTask",   // タスクの名前
+          128,            // タスクのスタックサイズ
+          NULL,           // タスクに渡す引数
+          2,              // タスクの優先度
+          NULL            // 作成したハンドルの格納場所
+        );
 
-      Serial.println("create ButtonTask");
+        Serial.println("create ButtonTask");    // デバッグ文
 
-      xTaskCreate(      // タスクを作る
-        LedTask,        // 関数名を指定
-        "LedTask",      // タスクの名前
-        128,            // タスクのスタックサイズ
-        NULL,           // タスクに渡す引数
-        1,              // タスクの優先度
-        NULL            // 作成したハンドルの格納場所
-      );
+        xTaskCreate(      // タスクを作る
+          LedTask,        // 関数名を指定
+          "LedTask",      // タスクの名前
+          128,            // タスクのスタックサイズ
+          NULL,           // タスクに渡す引数
+          1,              // タスクの優先度
+          NULL            // 作成したハンドルの格納場所
+        );
 
-      Serial.println("create LedTask");
+        Serial.println("create LedTask");   // デバッグ文
 
-      vTaskStartScheduler();    // タスクを実行
-    }
+        vTaskStartScheduler();    // タスクを実行
+      }
 
-    void loop(){
-      // 使用しない
-    }
+      void loop(){
+          // 使用しない
+      }
 
-    void ButtonTask(void *pvParameters){    // ボタンの押下でLEDの点滅間隔を変更する関数
-      Serial.println("start ButtonTask");
+      void ButtonTask(void *pvParameters){    // ボタンの押下でLEDの点滅間隔を変更する関数
+        Serial.println("start ButtonTask");   // デバッグ文
 
-      int button_state = HIGH;
-      int last_button_state = HIGH;
-      int blink_mode = 0;
+        int buttonState = HIGH;       // 今のボタンの状態
+        int lastButtonState = HIGH;   // 前回のボタンの状態
+        int blink_mode = 0;           // 点滅間隔
 
-      while(1){
-        button_state = digitalRead(digitalInPin);   // ボタンの状態を取得
-        if(button_state == LOW){                    // ボタンが押されていたら
-          if(last_button_state == HIGH){            // 前回のボタンの状態がHIGHだったら
-            if(blink_mode == 0){                    // 点滅の間隔を切り替える
-              blink_mode = 1;
-              Serial.println("blink_mode 1");
-            }else{
-              blink_mode = 0;
-              Serial.println("blink_mode 0");
+        while(1){
+          buttonState = digitalRead(buttonPin);   // ボタンの状態を取得
+          if(buttonState == LOW){                 // ボタンが押されていたら
+            if(lastButtonState == HIGH){          // 前回のボタンの状態がHIGHだったら
+              if(blink_mode == 0){                // 点滅の間隔を切り替える
+                blink_mode = 1;                   // 前回が0だったら1に切り替え
+                Serial.println("blink_mode 1");   // デバッグ文
+              }else{
+                blink_mode = 0;                   // 前回が1だったら0に切り替え
+                Serial.println("blink_mode 0");   // デバッグ文
+              }
             }
           }
+
+          xQueueSend(blinkQueue, &blink_mode, 0);   // 点滅間隔を送る
+          lastButtonState = buttonState;            // 今回のボタンの状態を保持
+
+          vTaskDelay(pdMS_TO_TICKS(10));    // タスクを待ち状態にする
         }
-
-        xQueueSend(blinkQueue, &blink_mode, 0);    // 点滅間隔を送る
-        last_button_state = button_state;           // 今回のボタンの状態を保持
-
-        vTaskDelay(pdMS_TO_TICKS(10));              // タスクを待ち状態にする
       }
-    }
 
-    void LedTask(void *pvParameters){   // LEDを点滅させる関数
-      Serial.println("start LedTask");
+      void LedTask(void *pvParameters){   // LEDを点滅させる関数
+        Serial.println("start ButtonTask");   // デバッグ文
 
-      int blink_mode = 0;
-      int led_time = 500;
-      int led_state = LOW;
+        int blink_mode = 0;     // 点滅間隔
+        int led_time = 500;     // 点灯と消灯の時間
+        int led_state = LOW;    // LEDの状態
 
-      while(1){
-        xQueueReceive(blinkQueue, &blink_mode, 0);   // 送られた点滅間隔を受け取る
+        while(1){
+          xQueueReceive(blinkQueue, &blink_mode, 0);    // 送られた点滅間隔を受け取る
 
-        if (blink_mode == 0){     // 受け取った点滅間隔から待ち時間を定める
-          led_time = 500;
-        }else{
-          led_time = 100;
+          if (blink_mode == 0){     // 受け取った点滅間隔から待ち時間を定める
+            led_time = 500;         // 点滅間隔が0なら500ミリ秒
+          }else{
+            led_time = 100;         // 点滅間隔が1なら100ミリ秒
+          }
+
+          if (led_state == HIGH){   // LEDの状態を切り替える
+            led_state = LOW;        // 前回がHIGHならLOWに切り替え
+          }else{
+            led_state = HIGH;       // 前回がLOWならHIGHに切り替え
+          }
+
+          digitalWrite(ledPin, led_state);        // LEDを点灯消灯させる
+          vTaskDelay(pdMS_TO_TICKS(led_time));    // 定めた時間待機する
         }
-
-        if (led_state == HIGH){   // LEDの状態を切り替える
-          led_state = LOW;
-        }else{
-          led_state = HIGH;
-        }
-
-        digitalWrite(digitalOutPin, led_state);   // LEDを点灯消灯させる
-        vTaskDelay(pdMS_TO_TICKS(led_time));      // 定めた時間待機する
       }
-    }
-    ```
+      ```
 6. 画面左上部の「検証」ボタンを押下する。<br>
 <img src="./images/u2_debug_build.png" width=40%><br>
 
@@ -1010,7 +1009,7 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
 8. シリアルモニタにデバッグ文が表示されることを確認する。<br>
 <img src="./images/u2_debug_serialoutput.png" width=40%><br>
 
-> 確認：シリアルモニタに「start setup」「create ButtonTask」「create LedTask」「start ButtonTask」「start LedTask」が表示され、その後ボタンを押すたびに「blink_mode」の値が1と0で切り替わることが確認できる。
+> 確認：シリアルモニタに「start setup」「create ButtonTask」「create LedTask」「start ButtonTask」「start LedTask」が表示され、その後ボタンを押下するたびに「blink_mode」の値が1と0で切り替わることが確認できる。
 
 ## 7. トラブルシューティング
 
