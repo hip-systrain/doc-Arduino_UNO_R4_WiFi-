@@ -289,13 +289,19 @@ C++ の基礎知識を有していること。<br>
 この節では、 LED 点滅のプログラムを実装する。
 
 - **作るもの**<br>
-LED を0.5秒ごと点滅させるプログラム。<br>
+LED を 0.5 秒ごと点滅させるプログラム。<br>
 - **配線**<br>
 この節の題材では配線不要。<br>
 - **プログラム**<br>
   1. 開発 PC の USB ポートに Arduino UNO R4 WiFi を接続する。<br>
 
   1. Arduino IDE を起動する。<br>
+
+  1. 「ファイル」 を押下する。<br>
+    <img src="./images/u1_new_sketch_create_01.png" width=60%><br>
+
+  1. 「新規スケッチ」を押下する。<br>
+    <img src="./images/u1_new_sketch_create_02.png" width=60%><br>
 
   1. スケッチを次のコードに書き換える。<br>
       ```c
@@ -340,6 +346,12 @@ LED を0.5秒ごと点滅させるプログラム。<br>
   1. 開発 PC の USB ポートに Arduino UNO R4 WiFi を接続する。<br>
 
   1. Arduino IDE を起動する。<br>
+
+  1. 「ファイル」 を押下する。<br>
+    <img src="./images/u1_new_sketch_create_01.png" width=60%><br>
+
+  1. 「新規スケッチ」を押下する。<br>
+    <img src="./images/u1_new_sketch_create_02.png" width=60%><br>
 
   1. スケッチを次のコードに書き換える。<br>
       ```c
@@ -397,6 +409,12 @@ LED を0.5秒ごと点滅させるプログラム。<br>
 
   1. Arduino IDE を起動する。<br>
 
+  1. 「ファイル」 を押下する。<br>
+    <img src="./images/u1_new_sketch_create_01.png" width=60%><br>
+
+  1. 「新規スケッチ」を押下する。<br>
+    <img src="./images/u1_new_sketch_create_02.png" width=60%><br>
+
   1. スケッチを次のコードに書き換える。<br>
       ```c
       const int digitalInPin = D2;
@@ -453,6 +471,12 @@ LED を0.5秒ごと点滅させるプログラム。<br>
   1. 開発 PC の USB ポートに Arduino UNO R4 WiFi を接続する。<br>
 
   1. Arduino IDE を起動する。<br>
+
+  1. 「ファイル」 を押下する。<br>
+    <img src="./images/u1_new_sketch_create_01.png" width=60%><br>
+
+  1. 「新規スケッチ」を押下する。<br>
+    <img src="./images/u1_new_sketch_create_02.png" width=60%><br>
 
   1. スケッチを次のコードに書き換える。<br>
       ```c
@@ -534,7 +558,7 @@ LED を0.5秒ごと点滅させるプログラム。<br>
 - **動作確認**<br>
   1. Arduino UNO R4 WiFi の LED (画像の赤枠)を確認する。<br>
       <img src="./images/u1_cording_led.png" width=30%><br>
-      > 確認: LED が1秒ごとに点滅していれば動作が期待通りであることが確認できる。<br>
+      > 確認: LED が 1 秒ごとに点滅していれば動作が期待通りであることが確認できる。<br>
 
 ## 5. コーディング・ビルド・書込み(FreeRTOS)
 この章では、 FreeRTOS の導入方法、および FreeRTOS を用いた題材について記述する。<br>
