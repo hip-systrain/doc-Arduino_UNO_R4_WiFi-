@@ -133,12 +133,10 @@ C++ の基礎知識を有していること。<br>
 1. 「 Language 」 を日本語に変更する。<br>
     <img src="./images/u1_driver_install_08.png" width=60%><br>
 
-1. 「 Editor Quick Suggestions 」 をチェックする。<br>
-    <img src="./images/u1_driver_install_09.png" width=60%><br>
-
 1. 「 OK 」 を押下する。<br>
-    <img src="./images/u1_driver_install_10.png" width=60%><br>
-    > 確認:Arduino IDE のメニューが日本語で表示されれば、Arduino IDE の初期設定が完了したことが確認できる。<br>
+    <img src="./images/u1_driver_install_09.png" width=60%><br>
+    > 確認:Arduino IDE のメニューが日本語で表示されれば、Arduino IDE の初期設定が完了したことが確認できる。<br><img src="./images/u1_driver_install_japanese_check.png" width=40%><br>
+
 
 1. ボードのアイコンを押下する。<br>
     <img src="./images/u1_driver_install_11.png" width=60%><br>
@@ -151,7 +149,7 @@ C++ の基礎知識を有していること。<br>
 
 1. Arduino ユニバーサル シリアル バス デバイス (発行元: Arduino SA ) のインストール確認画面が表示された場合、「インストール」 を押下してインストールする。<br>
     <img src="./images/u1_driver_install_14.png" width=60%><br>
-    > 確認:Arduino IDE の出力に 「Platform arduino:renesas_uno@1.6.0 installed」 と表示されれば、デバイスドライバのインストールが完了したことが確認できる。<br>
+    > 確認:Arduino IDE の出力に 「Platform arduino:renesas_uno@1.6.0 installed」 と表示されれば、デバイスドライバのインストールが完了したことが確認できる。<br><img src="./images/u1_driver_install_boards_check.png" width=40%>
 
 ### 1.3 インストールできたことの確認
 この節では、ツールとデバイスドライバがインストールできたことの確認をする。<br>
