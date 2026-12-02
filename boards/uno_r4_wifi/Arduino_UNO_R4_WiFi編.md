@@ -579,74 +579,79 @@ LED を 0.5 秒ごと点滅させながらボタンを押した回数をカウ�
 
   1. Arduino IDE を起動する。<br>
 
+  1. 「ファイル」 を押下する。<br>
+    <img src="./images/u1_new_sketch_create_01.png" width=60%><br>
+
+  1. 「新規スケッチ」を押下する。<br>
+    <img src="./images/u1_new_sketch_create_02.png" width=60%><br>
+
   1. スケッチを次のコードに書き換える。<br>
+      ```c
+      #include <Arduino_FreeRTOS.h>    // FreeRTOSを使うために必要
 
-    ```c
-    #include <Arduino_FreeRTOS.h>    // FreeRTOSを使うために必要
+      void LedTask(void *pvParameters);       // LedTask関数の宣言
+      void ButtonTask(void *pvParameters);    // ButtonTask関数の宣言
 
-    void LedTask(void *pvParameters);       // LedTask関数の宣言
-    void ButtonTask(void *pvParameters);    // ButtonTask関数の宣言
+      const int ledPin = LED_BUILTIN;   // ボードに標準搭載されているLEDのピン番号
+      const int buttonPin = D2;         // ボタン入力を受け付けるピン番号
+      int buttonState = HIGH;           // 今のボタンの状態
+      int lastButtonState = HIGH;       // 前回のボタンの状態
+      int pushCount = 0;                // ボタンが押された回数のカウント
 
-    const int digitalInPin = D2;
-    const int digitalOutPin = LED_BUILTIN;
-    bool btnPush = false;
-    int count = 0;
+      void setup() {
+        Serial.begin(9600);                 // シリアル通信速度を9600bpsに設定
+        pinMode(buttonPin, INPUT_PULLUP);   // D2を入力モード(内部プルアップ抵抗有効)に設定
+        pinMode(ledPin, OUTPUT);            // LED_BUILTINを出力モードに設定
 
-    void setup() {
-      Serial.begin(9600);                  // シリアル通信速度を9600bpsに設定
-      pinMode(digitalInPin, INPUT_PULLUP); // D2を入力モード(内部プルアップ抵抗有効)に設定
-      pinMode(digitalOutPin, OUTPUT);      // LED_BUILTINを出力モードに設定
+        xTaskCreate(    // タスクを作る
+          LedTask,      // 関数名を指定
+          "LedTask",    // タスクの名前
+          128,          // タスクのスタックサイズ
+          NULL,         // タスクに渡す引数
+          2,            // タスクの優先度
+          NULL          // 作成したハンドルの格納場所
+        );
 
-      xTaskCreate(    // タスクを作る
-        LedTask,      // 関数名を指定
-        "LedTask",    // タスクの名前
-        128,          // タスクのスタックサイズ
-        NULL,         // タスクに渡す引数
-        2,            // タスクの優先度
-        NULL          // 作成したハンドルの格納場所
-      );
+        xTaskCreate(      // タスクを作る
+          ButtonTask,     // 関数名を指定
+          "ButtonTask",   // タスクの名前
+          128,            // タスクのスタックサイズ
+          NULL,           // タスクに渡す引数
+          1,              // タスクの優先度
+          NULL            // 作成したハンドルの格納場所
+        );
 
-      xTaskCreate(      // タスクを作る
-        ButtonTask,     // 関数名を指定
-        "ButtonTask",   // タスクの名前
-        128,            // タスクのスタックサイズ
-        NULL,           // タスクに渡す引数
-        1,              // タスクの優先度
-        NULL            // 作成したハンドルの格納場所
-      );
-
-      vTaskStartScheduler();    // タスクを実行
-    }
-
-    void loop(){
-      // 使用しない
-    }
-
-    void LedTask(void *pvParameters) {
-      while(1){
-        digitalWrite(digitalOutPin, HIGH); // LEDを点灯(HIGHは電圧を5Vにする)   
-        delay(500);                        // 0.5秒間(500ms)待つ
-        digitalWrite(digitalOutPin, LOW);  // LEDを消灯(LOWは電圧を0vにする)
-        delay(500);                        // 0.5秒間(500ms)待つ
+        vTaskStartScheduler();    // タスクを実行
       }
-    }
 
-    void ButtonTask(void *pvParameters) {
-      while(1){
-        if(digitalRead(digitalInPin) == LOW) {      // ボタンが押されている
-        btnPush = true;                             // ボタン押下フラグをtrue
-      }else {                                       // ボタンが押されていない
-          if (btnPush) {                            // ボタンを押してから離した
-            count++;                                // ボタンを押した回数をカウントアップ
-            Serial.print("ボタンを押した回数： ");    // "ボタンを押した回数： "という文字列をシリアル出力する
-            Serial.println(count, DEC);             // ボタンが押した回数を10進数シリアル出力する
-            btnPush = false;                        // ボタン押下フラグをfalse
-          }
+      void loop(){
+        // 使用しない
+      }
+
+      void LedTask(void *pvParameters) {
+        while(1){
+          digitalWrite(ledPin, HIGH);    // LEDを点灯(HIGHは電圧を5Vにする)   
+          delay(500);                    // 0.5秒間(500ms)待つ
+          digitalWrite(ledPin, LOW);     // LEDを消灯(LOWは電圧を0Vにする)
+          delay(500);                    // 0.5秒間(500ms)待つ
         }
-        delay(50);  // 0.05秒間(50ms)待つ
       }
-    }
-    ```
+
+      void ButtonTask(void *pvParameters) {
+        while(1){
+        buttonState = digitalRead(buttonPin);         // ボタン入力を受け付ける
+          if(buttonState == LOW){                     // ボタンが押されているなら
+            if(buttonState != lastButtonState){       // ボタンの状態が前回と異なるなら
+              pushCount++;                            // pushCountを+1する
+              Serial.print("ボタンを押した回数： ");    // "ボタンを押した回数： "という文字列をシリアル出力する
+              Serial.println(pushCount, DEC);         // pushCountを10進数でシリアル出力する
+            }
+          }
+          lastButtonState = buttonState;              // 前回のボタン状態を保持
+          delay(10);                                  // ボタンのチャタリング対策として0.01秒間(10ms)待つ
+        }
+      }
+      ```
 - **ビルドと書込み**<br>
   1. 「検証」 を押下する。<br>
   <img src="./images/u2_cording_build.png" width=30%><br>
@@ -676,99 +681,104 @@ LED を 0.5 秒ごと点滅させながらボタンを押した回数をカウ�
 
   1. Arduino IDE を起動する。<br>
 
+  1. 「ファイル」 を押下する。<br>
+    <img src="./images/u1_new_sketch_create_01.png" width=60%><br>
+
+  1. 「新規スケッチ」を押下する。<br>
+    <img src="./images/u1_new_sketch_create_02.png" width=60%><br>
+
   1. スケッチを次のコードに書き換える。<br>
+      ```c
+      #include <Arduino_FreeRTOS.h>    // FreeRTOSを使うために必要
 
-    ```c
-    #include <Arduino_FreeRTOS.h>    // FreeRTOSを使うために必要
+      QueueHandle_t blinkQueue;    // キューのハンドルを取得
 
-    QueueHandle_t blinkQueue;    // キューのハンドルを取得
+      void ButtonTask(void *pvParameters);    // ButtonTask関数の宣言
+      void LedTask(void *pvParameters);       // LedTask関数の宣言
 
-    void ButtonTask(void *pvParameters);    // ButtonTask関数の宣言
-    void LedTask(void *pvParameters);       // LedTask関数の宣言
+      const int buttonPin = D2;         // ボタン入力を受け付けるピン番号
+      const int ledPin = LED_BUILTIN;   // ボードに標準搭載されているLEDのピン番号
 
-    const int digitalInPin = D2;
-    const int digitalOutPin = LED_BUILTIN;
+      void setup() {
+        blinkQueue = xQueueCreate(1, sizeof(int));   // int型が1つ入るキューを作成
 
-    void setup() {
-      blinkQueue = xQueueCreate(1, sizeof(int));   // int型が1つ入るキューを作成
-  
-      pinMode(digitalInPin, INPUT_PULLUP);    // D2を入力モード(内部プルアップ抵抗有効)に設定
-      pinMode(digitalOutPin, OUTPUT);         // LED_BUILTINを出力モードに設定
+        pinMode(buttonPin, INPUT_PULLUP);   // D2を入力モード(内部プルアップ抵抗有効)に設定
+        pinMode(ledPin, OUTPUT);            // LED_BUILTINを出力モードに設定
 
-      xTaskCreate(      // タスクを作る
-        ButtonTask,     // 関数名を指定
-        "ButtonTask",   // タスクの名前
-        128,            // タスクのスタックサイズ
-        NULL,           // タスクに渡す引数
-        2,              // タスクの優先度
-        NULL            // 作成したハンドルの格納場所
-      );
+        xTaskCreate(      // タスクを作る
+          ButtonTask,     // 関数名を指定
+          "ButtonTask",   // タスクの名前
+          128,            // タスクのスタックサイズ
+          NULL,           // タスクに渡す引数
+          2,              // タスクの優先度
+          NULL            // 作成したハンドルの格納場所
+        );
 
-      xTaskCreate(      // タスクを作る
-        LedTask,        // 関数名を指定
-        "LedTask",      // タスクの名前
-        128,            // タスクのスタックサイズ
-        NULL,           // タスクに渡す引数
-        1,              // タスクの優先度
-        NULL            // 作成したハンドルの格納場所
-      );  
+        xTaskCreate(      // タスクを作る
+          LedTask,        // 関数名を指定
+          "LedTask",      // タスクの名前
+          128,            // タスクのスタックサイズ
+          NULL,           // タスクに渡す引数
+          1,              // タスクの優先度
+          NULL            // 作成したハンドルの格納場所
+        );  
 
-      vTaskStartScheduler();    // タスクを実行
-    }
+        vTaskStartScheduler();    // タスクを実行
+      }
 
-    void loop(){
-      // 使用しない
-    }
+      void loop(){
+          // 使用しない
+      }
 
-    void ButtonTask(void *pvParameters){    // ボタンの押下でLEDの点滅間隔を変更する関数
-      int button_state = HIGH;
-      int last_button_state = HIGH;
-      int blink_mode = 0;
+      void ButtonTask(void *pvParameters){    // ボタンの押下でLEDの点滅間隔を変更する関数
+        int button_state = HIGH;
+        int last_button_state = HIGH;
+        int blink_mode = 0;
 
-      while(1){
-        button_state = digitalRead(digitalInPin);   // ボタンの状態を取得
-        if(button_state == LOW){                    // ボタンが押されていたら
-          if(last_button_state == HIGH){            // 前回のボタンの状態がHIGHだったら
-            if(blink_mode == 0){                    // 点滅の間隔を切り替える
-              blink_mode = 1;
-            }else{
-              blink_mode = 0;
+        while(1){
+          button_state = digitalRead(buttonPin);    // ボタンの状態を取得
+          if(button_state == LOW){                  // ボタンが押されていたら
+            if(last_button_state == HIGH){          // 前回のボタンの状態がHIGHだったら
+              if(blink_mode == 0){                  // 点滅の間隔を切り替える
+                blink_mode = 1;
+              }else{
+                blink_mode = 0;
+              }
             }
           }
+
+          xQueueSend(blinkQueue, &blink_mode, 0);   // 点滅間隔を送る
+          last_button_state = button_state;         // 今回のボタンの状態を保持
+
+          vTaskDelay(pdMS_TO_TICKS(10));            // タスクを待ち状態にする
         }
-
-        xQueueSend(blinkQueue, &blink_mode, 0);    // 点滅間隔を送る
-        last_button_state = button_state;           // 今回のボタンの状態を保持
-
-        vTaskDelay(pdMS_TO_TICKS(10));              // タスクを待ち状態にする
       }
-    }
 
-    void LedTask(void *pvParameters){   // LEDを点滅させる関数
-      int blink_mode = 0;
-      int led_time = 500;
-      int led_state = LOW;
+      void LedTask(void *pvParameters){   // LEDを点滅させる関数
+        int blink_mode = 0;
+        int led_time = 500;
+        int led_state = LOW;
 
-      while(1){
-        xQueueReceive(blinkQueue, &blink_mode, 0);   // 送られた点滅間隔を受け取る
-    
-        if (blink_mode == 0){     // 受け取った点滅間隔から待ち時間を定める
-          led_time = 500;
-        }else{
-          led_time = 100;
+        while(1){
+          xQueueReceive(blinkQueue, &blink_mode, 0);    // 送られた点滅間隔を受け取る
+
+          if (blink_mode == 0){     // 受け取った点滅間隔から待ち時間を定める
+            led_time = 500;
+          }else{
+            led_time = 100;
+          }
+
+          if (led_state == HIGH){   // LEDの状態を切り替える
+            led_state = LOW;
+          }else{
+            led_state = HIGH;
+          }
+
+          digitalWrite(ledPin, led_state);        // LEDを点灯消灯させる
+          vTaskDelay(pdMS_TO_TICKS(led_time));    // 定めた時間待機する
         }
-
-        if (led_state == HIGH){   // LEDの状態を切り替える
-          led_state = LOW;
-        }else{
-          led_state = HIGH;
-        }
-
-        digitalWrite(digitalOutPin, led_state);   // LEDを点灯消灯させる
-        vTaskDelay(pdMS_TO_TICKS(led_time));      // 定めた時間待機する
       }
-    }
-    ```
+      ```
 - **ビルドと書込み**<br>
   1. 「検証」 を押下する。<br>
   <img src="./images/u2_cording_build.png" width=30%><br>
