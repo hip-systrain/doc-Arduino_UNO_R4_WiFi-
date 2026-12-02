@@ -690,21 +690,21 @@ LED を 0.5 秒ごと点滅させながらボタンを押した回数をカウ�
   1. スケッチを次のコードに書き換える。<br>
       ```c
       #include <Arduino_FreeRTOS.h>    // FreeRTOSを使うために必要
-
+      
       QueueHandle_t blinkQueue;    // キューのハンドルを取得
-
+      
       void ButtonTask(void *pvParameters);    // ButtonTask関数の宣言
       void LedTask(void *pvParameters);       // LedTask関数の宣言
-
+      
       const int buttonPin = D2;         // ボタン入力を受け付けるピン番号
       const int ledPin = LED_BUILTIN;   // ボードに標準搭載されているLEDのピン番号
-
+      
       void setup() {
         blinkQueue = xQueueCreate(1, sizeof(int));   // int型が1つ入るキューを作成
-
+      
         pinMode(buttonPin, INPUT_PULLUP);   // D2を入力モード(内部プルアップ抵抗有効)に設定
         pinMode(ledPin, OUTPUT);            // LED_BUILTINを出力モードに設定
-
+      
         xTaskCreate(      // タスクを作る
           ButtonTask,     // 関数名を指定
           "ButtonTask",   // タスクの名前
@@ -713,7 +713,7 @@ LED を 0.5 秒ごと点滅させながらボタンを押した回数をカウ�
           2,              // タスクの優先度
           NULL            // 作成したハンドルの格納場所
         );
-
+      
         xTaskCreate(      // タスクを作る
           LedTask,        // 関数名を指定
           "LedTask",      // タスクの名前
@@ -722,58 +722,58 @@ LED を 0.5 秒ごと点滅させながらボタンを押した回数をカウ�
           1,              // タスクの優先度
           NULL            // 作成したハンドルの格納場所
         );  
-
+      
         vTaskStartScheduler();    // タスクを実行
       }
-
+      
       void loop(){
           // 使用しない
       }
-
+      
       void ButtonTask(void *pvParameters){    // ボタンの押下でLEDの点滅間隔を変更する関数
-        int button_state = HIGH;
-        int last_button_state = HIGH;
-        int blink_mode = 0;
-
+        int buttonState = HIGH;       // 今のボタンの状態
+        int lastButtonState = HIGH;   // 前回のボタンの状態
+        int blink_mode = 0;           // 点滅間隔
+      
         while(1){
-          button_state = digitalRead(buttonPin);    // ボタンの状態を取得
-          if(button_state == LOW){                  // ボタンが押されていたら
-            if(last_button_state == HIGH){          // 前回のボタンの状態がHIGHだったら
-              if(blink_mode == 0){                  // 点滅の間隔を切り替える
-                blink_mode = 1;
+          buttonState = digitalRead(buttonPin);   // ボタンの状態を取得
+          if(buttonState == LOW){                 // ボタンが押されていたら
+            if(lastButtonState == HIGH){          // 前回のボタンの状態がHIGHだったら
+              if(blink_mode == 0){                // 点滅の間隔を切り替える
+                blink_mode = 1;                   // 前回が0だったら1に切り替え
               }else{
-                blink_mode = 0;
+                blink_mode = 0;                   // 前回が1だったら0に切り替え
               }
             }
           }
-
+      
           xQueueSend(blinkQueue, &blink_mode, 0);   // 点滅間隔を送る
-          last_button_state = button_state;         // 今回のボタンの状態を保持
-
-          vTaskDelay(pdMS_TO_TICKS(10));            // タスクを待ち状態にする
+          lastButtonState = buttonState;            // 今回のボタンの状態を保持
+      
+          vTaskDelay(pdMS_TO_TICKS(10));    // タスクを待ち状態にする
         }
       }
-
+      
       void LedTask(void *pvParameters){   // LEDを点滅させる関数
-        int blink_mode = 0;
-        int led_time = 500;
-        int led_state = LOW;
-
+        int blink_mode = 0;     // 点滅間隔
+        int led_time = 500;     // 点灯と消灯の時間
+        int led_state = LOW;    // LEDの状態
+      
         while(1){
           xQueueReceive(blinkQueue, &blink_mode, 0);    // 送られた点滅間隔を受け取る
-
+      
           if (blink_mode == 0){     // 受け取った点滅間隔から待ち時間を定める
-            led_time = 500;
+            led_time = 500;         // 点滅間隔が0なら500ミリ秒
           }else{
-            led_time = 100;
+            led_time = 100;         // 点滅間隔が1なら100ミリ秒
           }
-
+      
           if (led_state == HIGH){   // LEDの状態を切り替える
-            led_state = LOW;
+            led_state = LOW;        // 前回がHIGHならLOWに切り替え
           }else{
-            led_state = HIGH;
+            led_state = HIGH;       // 前回がLOWならHIGHに切り替え
           }
-
+      
           digitalWrite(ledPin, led_state);        // LEDを点灯消灯させる
           vTaskDelay(pdMS_TO_TICKS(led_time));    // 定めた時間待機する
         }
