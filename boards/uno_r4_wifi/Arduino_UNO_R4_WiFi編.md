@@ -759,9 +759,9 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
           if(buttonState == LOW){                 // ボタンが押下されていたら
             if(lastButtonState == HIGH){          // 前回のボタンの状態がHIGHだったら
               if(blinkMode == SLOW_BLINK){                // 点滅の間隔を切り替える
-                blinkMode = FAST_BLINK;                   // 前回が0だったら1に切り替え
+                blinkMode = FAST_BLINK;                   // 前回がSLOW_BLINKだったらFAST_BLINKに切り替え
               }else{
-                blinkMode = SLOW_BLINK;                   // 前回が1だったら0に切り替え
+                blinkMode = SLOW_BLINK;                   // 前回がFAST_BLINKだったらSLOW_BLINKに切り替え
               }
             }
           }
@@ -782,9 +782,9 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
           xQueueReceive(blinkQueue, &blinkMode, 0);    // 送られた点滅間隔を受け取る
       
           if (blinkMode == SLOW_BLINK){     // 受け取った点滅間隔から待ち時間を定める
-            ledTime = 500;         // 点滅間隔が0なら500ミリ秒
+            ledTime = 500;         // 点滅間隔がSLOW_BLINKなら500ミリ秒
           }else{
-            ledTime = 100;         // 点滅間隔が1なら100ミリ秒
+            ledTime = 100;         // 点滅間隔がFAST_BLINKなら100ミリ秒
           }
       
           if (ledState == HIGH){   // LEDの状態を切り替える
