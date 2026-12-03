@@ -788,7 +788,7 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
           }else{
             ledState = HIGH;       // 前回がLOWならHIGHに切り替え
           }
-      
+          
           digitalWrite(ledPin, ledState);        // LEDを点灯消灯させる
           vTaskDelay(pdMS_TO_TICKS(ledTime));    // 定めた時間待機する
         }
@@ -906,6 +906,8 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
 
       const int buttonPin = D2;         // ボタン入力を受け付けるピン番号
       const int ledPin = LED_BUILTIN;   // ボードに標準搭載されているLEDのピン番号
+      const int SLOW_BLINK = 0;         // 遅い点滅感覚
+      const int FAST_BLINK = 1;         // 早い点滅感覚
 
       void setup() {
         Serial.begin(9600);               // シリアル通信速度を9600bpsに設定
@@ -951,23 +953,23 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
 
         int buttonState = HIGH;       // 今のボタンの状態
         int lastButtonState = HIGH;   // 前回のボタンの状態
-        int blink_mode = 0;           // 点滅間隔
+        int blinkMode = SLOW_BLINK;           // 点滅間隔
 
         while(1){
           buttonState = digitalRead(buttonPin);   // ボタンの状態を取得
-          if(buttonState == LOW){                 // ボタンが押されていたら
+          if(buttonState == LOW){                 // ボタンが押下されていたら
             if(lastButtonState == HIGH){          // 前回のボタンの状態がHIGHだったら
-              if(blink_mode == 0){                // 点滅の間隔を切り替える
-                blink_mode = 1;                   // 前回が0だったら1に切り替え
-                Serial.println("blink_mode 1");   // デバッグ文
+              if(blinkMode == SLOW_BLINK){                // 点滅の間隔を切り替える
+                blinkMode = FAST_BLINK;                   // 前回がSLOW_BLINKだったらFAST_BLINKに切り替え
+                Serial.println("blinkMode FAST_BLINK");   // デバッグ文
               }else{
-                blink_mode = 0;                   // 前回が1だったら0に切り替え
-                Serial.println("blink_mode 0");   // デバッグ文
+                blinkMode = SLOW_BLINK;                   // 前回がFAST_BLINKだったらSLOW_BLINKに切り替え
+                Serial.println("blinkMode SLOW_BLINK");   // デバッグ文
               }
             }
           }
 
-          xQueueSend(blinkQueue, &blink_mode, 0);   // 点滅間隔を送る
+          xQueueSend(blinkQueue, &blinkMode, 0);   // 点滅間隔を送る
           lastButtonState = buttonState;            // 今回のボタンの状態を保持
 
           vTaskDelay(pdMS_TO_TICKS(10));    // タスクを待ち状態にする
@@ -977,27 +979,27 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
       void LedTask(void *pvParameters){   // LEDを点滅させる関数
         Serial.println("start ButtonTask");   // デバッグ文
 
-        int blink_mode = 0;     // 点滅間隔
-        int led_time = 500;     // 点灯と消灯の時間
-        int led_state = LOW;    // LEDの状態
+        int blinkMode = SLOW_BLINK;     // 点滅間隔
+        int ledTime = 500;     // 点灯と消灯の時間
+        int ledState = LOW;    // LEDの状態
 
         while(1){
-          xQueueReceive(blinkQueue, &blink_mode, 0);    // 送られた点滅間隔を受け取る
+          xQueueReceive(blinkQueue, &blinkMode, 0);    // 送られた点滅間隔を受け取る
 
-          if (blink_mode == 0){     // 受け取った点滅間隔から待ち時間を定める
-            led_time = 500;         // 点滅間隔が0なら500ミリ秒
+          if (blinkMode == SLOW_BLINK){     // 受け取った点滅間隔から待ち時間を定める
+            ledTime = 500;         // 点滅間隔がSLOW_BLINKなら500ミリ秒
           }else{
-            led_time = 100;         // 点滅間隔が1なら100ミリ秒
+            ledTime = 100;         // 点滅間隔がFAST_BLINKなら100ミリ秒
           }
 
-          if (led_state == HIGH){   // LEDの状態を切り替える
-            led_state = LOW;        // 前回がHIGHならLOWに切り替え
+          if (ledState == HIGH){   // LEDの状態を切り替える
+            ledState = LOW;        // 前回がHIGHならLOWに切り替え
           }else{
-            led_state = HIGH;       // 前回がLOWならHIGHに切り替え
+            ledState = HIGH;       // 前回がLOWならHIGHに切り替え
           }
 
-          digitalWrite(ledPin, led_state);        // LEDを点灯消灯させる
-          vTaskDelay(pdMS_TO_TICKS(led_time));    // 定めた時間待機する
+          digitalWrite(ledPin, ledState);        // LEDを点灯消灯させる
+          vTaskDelay(pdMS_TO_TICKS(ledTime));    // 定めた時間待機する
         }
       }
       ```
