@@ -873,19 +873,21 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
 <img src="./images/u2_debug_startdebug.png" width=40%><br>
 
 4. 画面左側の「デバッグ」タブから「変数」タブを押下する。<br>
-<img src="./images/u2_debug_variable.png" width=40%><br>
+<img src="./images/u2_debug_variable.png" width=30%><br>
 
-5. 「変数」タブ内の「Local」タブを押下することで、実行中の関数内のローカル変数を確認する。<br>
-<img src="./images/u2_debug_local.png" width=40%><br>
+5. 「変数」タブ内の「 Local 」タブを押下することで、実行中の関数内のローカル変数を確認する。<br>
+<img src="./images/u2_debug_local.png" width=30%><br>
 
-6. 「変数」タブ内の「Global」タブを押下することで、グローバル変数を確認する。<br>
-<img src="./images/u2_debug_global.png" width=40%><br>
+6. 「変数」タブ内の「 Global 」タブを押下することで、グローバル変数を確認する。<br>
+<img src="./images/u2_debug_global.png" width=30%><br>
 
-7. 「変数」タブ内の「Static」タブを押下することで、Static変数を確認する。<br>
-<img src="./images/u2_debug_static.png" width=40%><br>
+7. 「変数」タブ内の「 Static 」タブを押下することで、 Static 変数を確認する。<br>
+<img src="./images/u2_debug_static.png" width=30%><br>
 
-8. 「変数」タブ内の「Registers」タブを押下することで、レジスタを確認する。<br>
-<img src="./images/u2_debug_register.png" width=40%><br>
+    > 注意：Arduino IDE 側の問題で Static 変数が表示されない場合がある。<br>その場合はウォッチ式に当該の変数を登録することで値を確認することができる。<br><img src="./images/u1_debug_static_watch.png" width=20%>
+
+8. 「変数」タブ内の「 Registers 」タブを押下することで、レジスタを確認する。<br>
+<img src="./images/u2_debug_register.png" width=30%><br>
 
 > 確認：変数・メモリ・レジスタを確認することができる。<br>
 > 注意：メモリを確認する際、出力タブが閉じている場合がある。その場合は再度書き込みを行うことで確認できる。
