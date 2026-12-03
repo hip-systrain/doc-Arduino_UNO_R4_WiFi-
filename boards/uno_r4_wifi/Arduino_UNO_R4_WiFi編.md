@@ -217,7 +217,7 @@ C++ の基礎知識を有していること。<br>
 
 | ポート | ボーレート |
 |---|---|
-| ボードを接続したCOM | ボードに設定したシリアル通信速度 |
+| ボードを接続したCOM | ボードごとに設定 |
 
 ### 2.3 動作確認
 この節では、シリアルモニタの動作確認手順を記述する。
@@ -241,11 +241,11 @@ C++ の基礎知識を有していること。<br>
 
 1. 「検証」 を押下する。<br>
     <img src="./images/u1_serial_terminal_02.png" width=60%><br>
-    > 確認: Arduino IDE の右下に「コンパイル完了」と表示されれば検証が成功したことが確認できる。<br>
+    > 確認: Arduino IDE の右下に「コンパイル完了」と表示されれば検証が成功したことが確認できる。<br><img src="./images/u1_serial_terminal_build.png" width=40%><br>
 
 1. 「書き込み」 を押下する。<br>
     <img src="./images/u1_serial_terminal_03.png" width=60%><br>
-    > 確認: Arduino IDE の右下に「書き込み完了」と表示されれば書き込みが成功したことが確認できる。<br>
+    > 確認: Arduino IDE の右下に「書き込み完了」と表示されれば書き込みが成功したことが確認できる。<br><img src="./images/u1_serial_terminal_weite.png" width=40%><br>
 
 1. シリアルモニタのアイコンを押下する。<br>
     <img src="./images/u1_serial_terminal_04.png" width=60%><br>
