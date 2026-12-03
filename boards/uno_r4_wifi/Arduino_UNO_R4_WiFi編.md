@@ -715,6 +715,8 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
       
       const int buttonPin = D2;         // ボタン入力を受け付けるピン番号
       const int ledPin = LED_BUILTIN;   // ボードに標準搭載されているLEDのピン番号
+      const int SLOW_BLINK = 0          // 遅い点滅間隔
+      const int FAST_BLINK = 1          // 早い点滅間隔
       
       void setup() {
         blinkQueue = xQueueCreate(1, sizeof(int));   // int型が1つ入るキューを作成
@@ -750,16 +752,16 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
       void ButtonTask(void *pvParameters){    // ボタンの押下でLEDの点滅間隔を変更する関数
         int buttonState = HIGH;       // 今のボタンの状態
         int lastButtonState = HIGH;   // 前回のボタンの状態
-        int blinkMode = 0;           // 点滅間隔
+        int blinkMode = SLOW_BLINK;           // 点滅間隔
       
         while(1){
           buttonState = digitalRead(buttonPin);   // ボタンの状態を取得
           if(buttonState == LOW){                 // ボタンが押下されていたら
             if(lastButtonState == HIGH){          // 前回のボタンの状態がHIGHだったら
-              if(blinkMode == 0){                // 点滅の間隔を切り替える
-                blinkMode = 1;                   // 前回が0だったら1に切り替え
+              if(blinkMode == SLOW_BLINK){                // 点滅の間隔を切り替える
+                blinkMode = FAST_BLINK;                   // 前回が0だったら1に切り替え
               }else{
-                blinkMode = 0;                   // 前回が1だったら0に切り替え
+                blinkMode = SLOW_BLINK;                   // 前回が1だったら0に切り替え
               }
             }
           }
@@ -772,14 +774,14 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
       }
       
       void LedTask(void *pvParameters){   // LEDを点滅させる関数
-        int blinkMode = 0;     // 点滅間隔
+        int blinkMode = SLOW_BLINK;     // 点滅間隔
         int ledTime = 500;     // 点灯と消灯の時間
         int ledState = LOW;    // LEDの状態
       
         while(1){
           xQueueReceive(blinkQueue, &blinkMode, 0);    // 送られた点滅間隔を受け取る
       
-          if (blinkMode == 0){     // 受け取った点滅間隔から待ち時間を定める
+          if (blinkMode == SLOW_BLINK){     // 受け取った点滅間隔から待ち時間を定める
             ledTime = 500;         // 点滅間隔が0なら500ミリ秒
           }else{
             ledTime = 100;         // 点滅間隔が1なら100ミリ秒
