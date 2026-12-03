@@ -382,10 +382,10 @@ LED を 0.5 秒ごと点滅させるプログラム。<br>
       }
       
       void loop() {
-        if(digitalRead(buttonPin) == LOW) {   // ボタンが押されている
+        if(digitalRead(buttonPin) == LOW) {   // ボタンが押下されている
           digitalWrite(ledPin, HIGH);         // LEDを点灯(HIGHは電圧を5Vにする)  
         }
-        else {                                // ボタンが押されていない
+        else {                                // ボタンが押下されていない
           digitalWrite(ledPin, LOW);          // LEDを消灯(LOWは電圧を0Vにする)
         }
       }
@@ -435,22 +435,22 @@ LED を 0.5 秒ごと点滅させるプログラム。<br>
 
   1. スケッチを次のコードに書き換える。<br>
       ```c
-      const int buttonPin = D2;     // ボタン入力を受け付けるピン番号ピン番号
+      const int buttonPin = D2;     // ボタン入力を受け付けるピン番号
       int buttonState = HIGH;       // 今のボタンの状態
       int lastButtonState = HIGH;   // 前回のボタンの状態
-      int pushCount = 0;            // ボタンが押された回数のカウント
+      int pushCount = 0;            // ボタンが押下された回数のカウント
 
       void setup() {
         Serial.begin(9600);                 // シリアル通信速度を9600bpsに設定
-        pinMode(buttonPin, INPUT_PULLUP);   // 押していないときの状態をLOWに固定
+        pinMode(buttonPin, INPUT_PULLUP);   // 押下していないときの状態をLOWに固定
       }
 
       void loop() {
         buttonState = digitalRead(buttonPin);       // ボタン入力を受け付ける
-        if(buttonState == LOW){                     // ボタンが押されているなら
+        if(buttonState == LOW){                     // ボタンが押下されているなら
           if(buttonState != lastButtonState){       // ボタンの状態が前回と異なるなら
             pushCount++;                            // pushCountを+1する
-            Serial.print("ボタンを押した回数： ");    // "ボタンを押した回数： "という文字列をシリアル出力する
+            Serial.print("ボタンを押した回数： ");    // "ボタンを押下した回数： "という文字列をシリアル出力する
             Serial.println(pushCount, DEC);         // pushCountを10進数でシリアル出力する
           }
         }
