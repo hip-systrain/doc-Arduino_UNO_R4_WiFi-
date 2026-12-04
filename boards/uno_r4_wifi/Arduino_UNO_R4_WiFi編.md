@@ -715,8 +715,8 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
       
       const int buttonPin = D2;         // ボタン入力を受け付けるピン番号
       const int ledPin = LED_BUILTIN;   // ボードに標準搭載されているLEDのピン番号
-      const int SLOW_BLINK = 0          // 遅い点滅間隔
-      const int FAST_BLINK = 1          // 早い点滅間隔
+      const int SLOW_BLINK = 0;          // 遅い点滅間隔
+      const int FAST_BLINK = 1;          // 早い点滅間隔
       
       void setup() {
         blinkQueue = xQueueCreate(1, sizeof(int));   // int型が1つ入るキューを作成
