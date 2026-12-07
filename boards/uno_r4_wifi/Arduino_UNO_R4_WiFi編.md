@@ -680,14 +680,14 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
 
       void ButtonTask(void *pvParameters) {
         while(1){
-        buttonState = digitalRead(buttonPin);         // ボタン入力を受け付ける
-          if(buttonState == LOW){                     // ボタンが押下されているなら
-            if(buttonState != lastButtonState){       // ボタンの状態が前回と異なるなら
-              pushCount++;                            // pushCountを+1する
-              Serial.print("ボタンを押した回数： ");    // "ボタンを押下した回数： "という文字列をシリアル出力する
-              Serial.println(pushCount, DEC);         // pushCountを10進数でシリアル出力する
+          buttonState = digitalRead(buttonPin);         // ボタン入力を受け付ける
+            if(buttonState == LOW){                     // ボタンが押下されているなら
+              if(buttonState != lastButtonState){       // ボタンの状態が前回と異なるなら
+                pushCount++;                            // pushCountを+1する
+                Serial.print("ボタンを押した回数： ");    // "ボタンを押下した回数： "という文字列をシリアル出力する
+                Serial.println(pushCount, DEC);         // pushCountを10進数でシリアル出力する
+              }
             }
-          }
           lastButtonState = buttonState;              // 前回のボタン状態を保持
           delay(10);                                  // ボタンのチャタリング対策として0.01秒間(10ms)待つ
         }
@@ -781,15 +781,15 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
       
         while(1){
           buttonState = digitalRead(buttonPin);   // ボタンの状態を取得
-          if(buttonState == LOW){                 // ボタンが押下されていたら
-            if(lastButtonState == HIGH){          // 前回のボタンの状態がHIGHだったら
-              if(blinkMode == SLOW_BLINK){                // 点滅の間隔を切り替える
-                blinkMode = FAST_BLINK;                   // 前回がSLOW_BLINKだったらFAST_BLINKに切り替え
-              }else{
-                blinkMode = SLOW_BLINK;                   // 前回がFAST_BLINKだったらSLOW_BLINKに切り替え
+            if(buttonState == LOW){                 // ボタンが押下されていたら
+              if(lastButtonState == HIGH){          // 前回のボタンの状態がHIGHだったら
+                if(blinkMode == SLOW_BLINK){                // 点滅の間隔を切り替える
+                  blinkMode = FAST_BLINK;                   // 前回がSLOW_BLINKだったらFAST_BLINKに切り替え
+                }else{
+                  blinkMode = SLOW_BLINK;                   // 前回がFAST_BLINKだったらSLOW_BLINKに切り替え
+                }
               }
             }
-          }
       
           xQueueSend(blinkQueue, &blinkMode, 0);   // 点滅間隔を送る
           lastButtonState = buttonState;            // 今回のボタンの状態を保持
@@ -994,17 +994,17 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
 
         while(1){
           buttonState = digitalRead(buttonPin);   // ボタンの状態を取得
-          if(buttonState == LOW){                 // ボタンが押下されていたら
-            if(lastButtonState == HIGH){          // 前回のボタンの状態がHIGHだったら
-              if(blinkMode == SLOW_BLINK){                // 点滅の間隔を切り替える
-                blinkMode = FAST_BLINK;                   // 前回がSLOW_BLINKだったらFAST_BLINKに切り替え
-                Serial.println("blinkMode FAST_BLINK");   // デバッグ文
-              }else{
-                blinkMode = SLOW_BLINK;                   // 前回がFAST_BLINKだったらSLOW_BLINKに切り替え
-                Serial.println("blinkMode SLOW_BLINK");   // デバッグ文
+            if(buttonState == LOW){                 // ボタンが押下されていたら
+              if(lastButtonState == HIGH){          // 前回のボタンの状態がHIGHだったら
+                if(blinkMode == SLOW_BLINK){                // 点滅の間隔を切り替える
+                  blinkMode = FAST_BLINK;                   // 前回がSLOW_BLINKだったらFAST_BLINKに切り替え
+                  Serial.println("blinkMode FAST_BLINK");   // デバッグ文
+                }else{
+                  blinkMode = SLOW_BLINK;                   // 前回がFAST_BLINKだったらSLOW_BLINKに切り替え
+                  Serial.println("blinkMode SLOW_BLINK");   // デバッグ文
+                }
               }
             }
-          }
 
           xQueueSend(blinkQueue, &blinkMode, 0);   // 点滅間隔を送る
           lastButtonState = buttonState;            // 今回のボタンの状態を保持
