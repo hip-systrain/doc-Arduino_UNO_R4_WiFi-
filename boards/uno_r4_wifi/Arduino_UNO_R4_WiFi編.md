@@ -341,13 +341,7 @@ Arduino IDEでは、プロジェクトのことを「スケッチ( Sketch )」�
       ```
 
 - **ビルドと書込み**<br>
-  1. 「検証」 を押下する。<br>
-      <img src="./images/u1_cording_build.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「コンパイル完了」と表示されれば検証が成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
-
-  1. 「書き込み」 を押下する。<br>
-      <img src="./images/u1_cording_write.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「書き込み完了」と表示されれば書き込みが成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
+  1. "**2.3 動作確認**"の、手順4,5と同様の手順を実施する。<br>
 
 - **動作確認**<br>
   1. Arduino UNO R4 WiFi の LED (画像の赤枠)を確認する。<br>
@@ -385,26 +379,18 @@ Arduino IDEでは、プロジェクトのことを「スケッチ( Sketch )」�
       ```
 
 - **ビルドと書込み**<br>
-  1. 「検証」 を押下する。<br>
-      <img src="./images/u1_cording_build.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「コンパイル完了」と表示されれば検証が成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
-
-  1. 「書き込み」 を押下する。<br>
-      <img src="./images/u1_cording_write.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「書き込み完了」と表示されれば書き込みが成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
+  1. "**2.3 動作確認**"の、手順4,5と同様の手順を実施する。<br>
 
 - **動作確認**<br>
+  1. Arduino UNO R4 WiFi の LED (画像の赤枠)を確認する。<br>
+      <img src="./images/u1_cording_led.png" width=30%><br>
+      > 確認: LED が消灯していれば動作が期待通りであることが確認できる。<br>
+
   1. ボードに接続したボタンを押下している状態にする。<br>
 
   1. Arduino UNO R4 WiFi の LED (画像の赤枠)を確認する。<br>
       <img src="./images/u1_cording_led.png" width=30%><br>
       > 確認: LED が点灯していれば動作が期待通りであることが確認できる。<br>
-
-  1. ボードに接続したボタンを押下していない状態にする。<br>
-
-  1. Arduino UNO R4 WiFi の LED (画像の赤枠)を確認する。<br>
-      <img src="./images/u1_cording_led.png" width=30%><br>
-      > 確認: LED が消灯していれば動作が期待通りであることが確認できる。<br>
 
 ### 4.3 題材3:UART出力
 この節では、ボタンを押下した回数をパソコンに表示させるプログラムを実装する。
@@ -443,13 +429,7 @@ Arduino IDEでは、プロジェクトのことを「スケッチ( Sketch )」�
       ```
 
 - **ビルドと書込み**<br>
-  1. 「検証」 を押下する。<br>
-      <img src="./images/u1_cording_build.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「コンパイル完了」と表示されれば検証が成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
-
-  1. 「書き込み」 を押下する。<br>
-      <img src="./images/u1_cording_write.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「書き込み完了」と表示されれば書き込みが成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
+  1. "**2.3 動作確認**"の、手順4,5と同様の手順を実施する。<br>
 
 - **動作確認**<br>
   1. ボードに接続したボタンを押下する。<br>
@@ -464,15 +444,7 @@ Arduino IDEでは、プロジェクトのことを「スケッチ( Sketch )」�
 - **配線**<br>
 この節の題材では配線不要。<br>
 - **プログラム**<br>
-  1. 開発 PC の USB ポートに Arduino UNO R4 WiFi を接続する。<br>
-
-  1. Arduino IDE を起動する。<br>
-
-  1. 「ファイル」 を押下する。<br>
-    <img src="./images/u1_new_sketch_create_01.png" width=60%><br>
-
-  1. 「新規スケッチ」を押下する。<br>
-    <img src="./images/u1_new_sketch_create_02.png" width=60%><br>
+  1. "**3.1 新規プロジェクトの作成**"の、手順 2,3 と同様の手順を実施する。<br>
 
   1. スケッチを次のコードに書き換える。<br>
       ```c
@@ -544,13 +516,7 @@ Arduino IDEでは、プロジェクトのことを「スケッチ( Sketch )」�
       ```
 
 - **ビルドと書込み**<br>
-  1. 「検証」 を押下する。<br>
-      <img src="./images/u1_cording_build.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「コンパイル完了」と表示されれば検証が成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
-
-  1. 「書き込み」 を押下する。<br>
-      <img src="./images/u1_cording_write.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「書き込み完了」と表示されれば書き込みが成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
+  1. "**2.3 動作確認**"の、手順4,5と同様の手順を実施する。<br>
 
 - **動作確認**<br>
   1. Arduino UNO R4 WiFi の LED (画像の赤枠)を確認する。<br>
