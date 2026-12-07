@@ -539,15 +539,7 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
   <img src="./images/u2_cording_wiring.png" width=30%><br>
 
 - **プログラム**<br>
-  1. 開発 PC の USB ポートに Arduino UNO R4 WiFi を接続する。<br>
-
-  1. Arduino IDE を起動する。<br>
-
-  1. 「ファイル」 を押下する。<br>
-    <img src="./images/u1_new_sketch_create_01.png" width=60%><br>
-
-  1. 「新規スケッチ」を押下する。<br>
-    <img src="./images/u1_new_sketch_create_02.png" width=60%><br>
+  1. "**3.1 新規プロジェクトの作成**"の、手順 2,3 と同様の手順を実施する。<br>
 
   1. スケッチを次のコードに書き換える。<br>
       ```c
@@ -617,13 +609,7 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
       }
       ```
 - **ビルドと書込み**<br>
-  1. 「検証」 を押下する。<br>
-  <img src="./images/u2_cording_build.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「コンパイル完了」と表示されれば検証が成功したことが確認できる。<br><img src="./images/u1_cording_build_check.png" width=30%><br>
-
-  1. 「書き込み」 を押下する。<br>
-  <img src="./images/u2_cording_write.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「書き込み完了」と表示されれば書き込みが成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
+  1. "**2.3 動作確認**"の、手順4,5と同様の手順を実施する。<br>
 
 - **動作確認**<br>
   1. Arduino UNO R4 WiFi の LED (画像の赤枠)を確認する。<br>
@@ -642,15 +628,7 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
   <img src="./images/u2_cording_wiring.png" width=30%><br>
 
 - **プログラム**<br>
-  1. 開発 PC の USB ポートに Arduino UNO R4 WiFi を接続する。<br>
-
-  1. Arduino IDE を起動する。<br>
-
-  1. 「ファイル」 を押下する。<br>
-    <img src="./images/u1_new_sketch_create_01.png" width=60%><br>
-
-  1. 「新規スケッチ」を押下する。<br>
-    <img src="./images/u1_new_sketch_create_02.png" width=60%><br>
+  1. "**3.1 新規プロジェクトの作成**"の、手順 2,3 と同様の手順を実施する。<br>
 
   1. スケッチを次のコードに書き換える。<br>
       ```c
@@ -663,8 +641,8 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
       
       const int buttonPin = D2;         // ボタン入力を受け付けるピン番号
       const int ledPin = LED_BUILTIN;   // ボードに標準搭載されているLEDのピン番号
-      const int SLOW_BLINK = 0          // 遅い点滅間隔
-      const int FAST_BLINK = 1          // 早い点滅間隔
+      const int SLOW_BLINK = 0;         // 遅い点滅間隔
+      const int FAST_BLINK = 1;         // 早い点滅間隔
       
       void setup() {
         blinkQueue = xQueueCreate(1, sizeof(int));   // int型が1つ入るキューを作成
@@ -747,13 +725,7 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
       }
       ```
 - **ビルドと書込み**<br>
-  1. 「検証」 を押下する。<br>
-  <img src="./images/u2_cording_build.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「コンパイル完了」と表示されれば検証が成功したことが確認できる。<br><img src="./images/u1_cording_build_check.png" width=30%><br>
-
-  1. 「書き込み」 を押下する。<br>
-  <img src="./images/u2_cording_write.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「書き込み完了」と表示されれば書き込みが成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
+  1. "**2.3 動作確認**"の、手順4,5と同様の手順を実施する。<br>
 
 - **動作確認**<br>
   1. Arduino UNO R4 WiFi の LED (画像の赤枠)を確認する。<br>
