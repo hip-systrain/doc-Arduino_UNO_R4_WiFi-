@@ -324,26 +324,18 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
 | loop() | setup() 関数実行後に繰り返し呼ばれる、メインとなる処理を行う関数。 LED の点灯・消灯、シリアルの入力・出力などに使用する。 |
 
 ## 4. コーディング・ビルド・書込み(RTOSなし)
-この章では、RTOS を使用しない題材について記述する。
+この章では、RTOS を使用しないコーディング・ビルド・書き込みを題材を用いて記述する。
 <!-- 各題材の節は「作るもの → 配線 → プログラム → ビルドと書込み → 動作確認」の順で書く -->
 
 ### 4.1 題材1:LED点滅
-この節では、 LED 点滅のプログラムを実装する。
+この節では、 LED を 0.5 秒ごと点滅させるプログラムを実装する。
 
-- **作るもの**<br>
-LED を 0.5 秒ごと点滅させるプログラム。<br>
 - **配線**<br>
 この節の題材では配線不要。<br>
 - **プログラム**<br>
   1. 開発 PC の USB ポートに Arduino UNO R4 WiFi を接続する。<br>
 
-  1. Arduino IDE を起動する。<br>
-
-  1. 「ファイル」 を押下する。<br>
-    <img src="./images/u1_new_sketch_create_01.png" width=60%><br>
-
-  1. 「新規スケッチ」を押下する。<br>
-    <img src="./images/u1_new_sketch_create_02.png" width=60%><br>
+  1. "**3.1 新規プロジェクトの作成**"の、手順 2,3 と同様の手順を実施する。<br>
 
   1. スケッチを次のコードに書き換える。<br>
       ```c
@@ -362,13 +354,7 @@ LED を 0.5 秒ごと点滅させるプログラム。<br>
       ```
 
 - **ビルドと書込み**<br>
-  1. 「検証」 を押下する。<br>
-      <img src="./images/u1_cording_build.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「コンパイル完了」と表示されれば検証が成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
-
-  1. 「書き込み」 を押下する。<br>
-      <img src="./images/u1_cording_write.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「書き込み完了」と表示されれば書き込みが成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
+  1. "**2.3 動作確認**"の、手順4,5と同様の手順を実施する。<br>
 
 - **動作確認**<br>
   1. Arduino UNO R4 WiFi の LED (画像の赤枠)を確認する。<br>
@@ -376,24 +362,14 @@ LED を 0.5 秒ごと点滅させるプログラム。<br>
       > 確認: LED が0.5秒ごとに点滅していれば動作が期待通りであることが確認できる。<br>
 
 ### 4.2 題材2:ボタン入力
-この節では、ボタン入力のプログラムを実装する。
+この節では、ボタンを押下している間だけ LED を点灯させるプログラムを実装する。
 
-- **作るもの**<br>
-ボタンを押下している間だけ LED を点灯させるプログラム。<br>
 - **配線**<br>
   1. 画像の赤線部分のようにボードの D2 と GND にジャンパワイヤを配線してボタンを接続する。<br>
       <img src="./images/u1_cording_wiring.png" width=30%><br>
 
 - **プログラム**<br>
-  1. 開発 PC の USB ポートに Arduino UNO R4 WiFi を接続する。<br>
-
-  1. Arduino IDE を起動する。<br>
-
-  1. 「ファイル」 を押下する。<br>
-    <img src="./images/u1_new_sketch_create_01.png" width=60%><br>
-
-  1. 「新規スケッチ」を押下する。<br>
-    <img src="./images/u1_new_sketch_create_02.png" width=60%><br>
+  1. "**3.1 新規プロジェクトの作成**"の、手順 2,3 と同様の手順を実施する。<br>
 
   1. スケッチを次のコードに書き換える。<br>
       ```c
@@ -416,46 +392,27 @@ LED を 0.5 秒ごと点滅させるプログラム。<br>
       ```
 
 - **ビルドと書込み**<br>
-  1. 「検証」 を押下する。<br>
-      <img src="./images/u1_cording_build.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「コンパイル完了」と表示されれば検証が成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
-
-  1. 「書き込み」 を押下する。<br>
-      <img src="./images/u1_cording_write.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「書き込み完了」と表示されれば書き込みが成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
+  1. "**2.3 動作確認**"の、手順4,5と同様の手順を実施する。<br>
 
 - **動作確認**<br>
+  1. Arduino UNO R4 WiFi の LED (画像の赤枠)を確認する。<br>
+      <img src="./images/u1_cording_led.png" width=30%><br>
+      > 確認: LED が消灯していれば動作が期待通りであることが確認できる。<br>
+
   1. ボードに接続したボタンを押下している状態にする。<br>
 
   1. Arduino UNO R4 WiFi の LED (画像の赤枠)を確認する。<br>
       <img src="./images/u1_cording_led.png" width=30%><br>
       > 確認: LED が点灯していれば動作が期待通りであることが確認できる。<br>
 
-  1. ボードに接続したボタンを押下していない状態にする。<br>
-
-  1. Arduino UNO R4 WiFi の LED (画像の赤枠)を確認する。<br>
-      <img src="./images/u1_cording_led.png" width=30%><br>
-      > 確認: LED が消灯していれば動作が期待通りであることが確認できる。<br>
-
 ### 4.3 題材3:UART出力
-この節では、UART 出力のプログラムを実装する。
+この節では、ボタンを押下した回数をパソコンに表示させるプログラムを実装する。
 
-- **作るもの**<br>
-ボタンを押下した回数をパソコンに表示させるプログラム。<br>
 - **配線**<br>
-  1. ボードの D2 と GND (画像の赤枠部分)にジャンパワイヤを配線してボタンを接続する。<br>
-      <img src="./images/u1_cording_wiring.png" width=30%><br>
+  1. **題材2**と同様。
 
 - **プログラム**<br>
-  1. 開発 PC の USB ポートに Arduino UNO R4 WiFi を接続する。<br>
-
-  1. Arduino IDE を起動する。<br>
-
-  1. 「ファイル」 を押下する。<br>
-    <img src="./images/u1_new_sketch_create_01.png" width=60%><br>
-
-  1. 「新規スケッチ」を押下する。<br>
-    <img src="./images/u1_new_sketch_create_02.png" width=60%><br>
+  1. "**3.1 新規プロジェクトの作成**"の、手順 2,3 と同様の手順を実施する。<br>
 
   1. スケッチを次のコードに書き換える。<br>
       ```c
@@ -484,13 +441,7 @@ LED を 0.5 秒ごと点滅させるプログラム。<br>
       ```
 
 - **ビルドと書込み**<br>
-  1. 「検証」 を押下する。<br>
-      <img src="./images/u1_cording_build.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「コンパイル完了」と表示されれば検証が成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
-
-  1. 「書き込み」 を押下する。<br>
-      <img src="./images/u1_cording_write.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「書き込み完了」と表示されれば書き込みが成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
+  1. "**2.3 動作確認**"の、手順4,5と同様の手順を実施する。<br>
 
 - **動作確認**<br>
   1. ボードに接続したボタンを押下する。<br>
@@ -500,22 +451,12 @@ LED を 0.5 秒ごと点滅させるプログラム。<br>
       > 確認: ボタンを押下する度に押下した回数が出力されれば動作が期待通りであることが確認できる。<br>
 
 ### 4.4 題材4:タイマ割込み
-この節では、タイマ割込みのプログラムを実装する。
+この節では、タイマの割込みで LED を点滅させるプログラムを実装する。
 
-- **作るもの**<br>
-タイマの割込みで LED を点滅させるプログラム。<br>
 - **配線**<br>
 この節の題材では配線不要。<br>
 - **プログラム**<br>
-  1. 開発 PC の USB ポートに Arduino UNO R4 WiFi を接続する。<br>
-
-  1. Arduino IDE を起動する。<br>
-
-  1. 「ファイル」 を押下する。<br>
-    <img src="./images/u1_new_sketch_create_01.png" width=60%><br>
-
-  1. 「新規スケッチ」を押下する。<br>
-    <img src="./images/u1_new_sketch_create_02.png" width=60%><br>
+  1. "**3.1 新規プロジェクトの作成**"の、手順 2,3 と同様の手順を実施する。<br>
 
   1. スケッチを次のコードに書き換える。<br>
       ```c
@@ -587,13 +528,7 @@ LED を 0.5 秒ごと点滅させるプログラム。<br>
       ```
 
 - **ビルドと書込み**<br>
-  1. 「検証」 を押下する。<br>
-      <img src="./images/u1_cording_build.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「コンパイル完了」と表示されれば検証が成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
-
-  1. 「書き込み」 を押下する。<br>
-      <img src="./images/u1_cording_write.png" width=30%><br>
-      > 確認: Arduino IDE の右下に「書き込み完了」と表示されれば書き込みが成功したことが確認できる。<br><img src="./images/u1_cording_write_check.png" width=30%><br>
+  1. "**2.3 動作確認**"の、手順4,5と同様の手順を実施する。<br>
 
 - **動作確認**<br>
   1. Arduino UNO R4 WiFi の LED (画像の赤枠)を確認する。<br>
