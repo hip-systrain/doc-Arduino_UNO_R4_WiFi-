@@ -864,18 +864,26 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
 
 > 確認：画面左部のデバッグのアイコンに青丸の数字1がつき、デバッグが開始していることが確認できる。<br>
 
+10. 画面左部の「デバッグ」タブにある「停止」ボタンを押下する。<br>
+<img src="./images/u2_debug_stop.png" width=40%><br>
+
+> 確認：画面左部のデバッグのアイコンの青丸の数字1が消え、デバッグが終了していることが確認できる。<br>
+
 ### 6.3 ブレークポイント・ステップ実行
 この節では、ブレークポイントの付与とステップ実行を行う。
 1. 実行を止めたい行の行番号の左側を押下することで、ブレークポイントを付与する。<br>
 <img src="./images/u2_debug_breakpoint.png" width=40%><br>
 
-2. 画面左上部の「デバッグの開始」ボタンを押下する。<br>
-<img src="./images/u2_debug_startdebug.png" width=40%><br>
+2. 画面左部の「デバッグ」タブにある「デバッグの開始」ボタンを押下する。<br>
+<img src="./images/u2_debug_startdebugtub.png" width=40%><br>
 
 3. 画面左部の「デバッグ」タブから「ステップオーバー」ボタンを押下する。<br>
 <img src="./images/u2_debug_stepover.png" width=40%><br>
 
 > 確認：ブレークポイントを付与した箇所で実行が止まり、手順3.で次の行が実行されることが確認できる。<br>
+
+4. 画面左部の「デバッグ」タブにある「停止」ボタンを押下する。<br>
+<img src="./images/u2_debug_stop.png" width=40%><br>
 
 ### 6.4 変数・メモリ・レジスタの確認
 この節では、デバッガによる変数・メモリ・レジスタの確認を行う。
@@ -885,8 +893,8 @@ LED を 0.5 秒ごと点滅させながらボタンを押下した回数をカ�
 2. 実行を止めたい行の行番号の左側を押下することで、ブレークポイントを付与する。<br>
 <img src="./images/u2_debug_breakpoint.png" width=40%><br>
 
-3. 画面左上部の「デバッグの開始」ボタンを押下する。<br>
-<img src="./images/u2_debug_startdebug.png" width=40%><br>
+3. 画面左部の「デバッグ」タブにある「デバッグの開始」ボタンを押下する。<br>
+<img src="./images/u2_debug_startdebugtub.png" width=40%><br>
 
 4. 画面左側の「デバッグ」タブから「変数」タブを押下する。<br>
 <img src="./images/u2_debug_variable.png" width=30%><br>
