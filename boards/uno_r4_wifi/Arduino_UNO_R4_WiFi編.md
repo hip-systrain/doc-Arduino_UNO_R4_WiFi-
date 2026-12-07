@@ -524,7 +524,7 @@ Arduino IDEでは、プロジェクトのことを「スケッチ( Sketch )」�
       > 確認: LED が 1 秒ごとに点滅していれば動作が期待通りであることが確認できる。<br>
 
 ## 5. コーディング・ビルド・書込み(FreeRTOS)
-この章では、 FreeRTOS の導入方法、および FreeRTOS を用いた題材について記述する。<br>
+この章では、 FreeRTOS の導入方法、および FreeRTOS を題材を用いて記述する。<br>
 
 ### 5.1 FreeRTOSの導入・設定
 この節では、 FreeRTOS の導入・設定を行う。
