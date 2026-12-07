@@ -239,40 +239,45 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
 ### 2.3 動作確認
 この節では、シリアルモニタの動作確認手順を記述する。
 
-1. 開発 PC の USB ポートに Arduino UNO R4 WiFi を接続する。<br>
+1. "**2.2 通信設定**"と同様の手順を実施する。
 
-1. Arduino IDE を起動する。<br>
+1. 画面に表示されている setup() 関数の中に以下の関数を記述し、関数の()内の数字を手順 1. で選択した boud と同じ数字にする。<br>
+この関数でシリアル接続を開始することができる。<br>
+※boud を 9600 に設定した場合。
 
-1. スケッチを次のコードに書き換える。<br>
     ```c
-    void setup() {
-      Serial.begin(9600); // シリアル通信速度を9600bpsに設定
-    }
-
-    void loop() {
-      Serial.print("test\r\n"); // "test"という文字列をシリアル出力する
-      delay(1000);              // 1秒間(1000ms)待つ
-    }
+      Serial.begin(9600);
     ```
-    <img src="./images/u1_serial_terminal_01.png" width=60%><br>
 
-1. 「検証」 を押下する。<br>
+    <img src="./images/u1_serial_terminal_setup.png" width=60%><br>
+
+    > 注意：選択した boud と関数の()内の数字が異なると、正常に出力されないため注意する。
+
+1. 画面に表示されている loop() 関数の中に以下の関数を記述する。<br>
+この関数でシリアルモニタに出力することができる。<br>
+※「 test 」と出力し改行する場合。
+
+    ```c
+      Serial.print("test\n");
+    ```
+
+    <img src="./images/u1_serial_terminal_loop.png" width=60%><br>
+
+    > 注意： loop() 関数は繰り返し実行されているため、連続で出力されてしまう。<br>
+    　　　そのため、 Serial.print() 関数後に delay() 関数を入れることで出力を目視しやすくすることができる。<br>
+    　　　※delay() 関数は()内に数字を入れることで、その数字のミリ秒分実行を待機させることができる関数。
+
+1. 「検証」を押下する。<br>
     <img src="./images/u1_serial_terminal_02.png" width=60%><br>
     > 確認: Arduino IDE の右下に「コンパイル完了」と表示されれば検証が成功したことが確認できる。<br><img src="./images/u1_serial_terminal_build.png" width=40%><br>
 
-1. 「書き込み」 を押下する。<br>
+1. 「書き込み」を押下する。<br>
     <img src="./images/u1_serial_terminal_03.png" width=60%><br>
     > 確認: Arduino IDE の右下に「書き込み完了」と表示されれば書き込みが成功したことが確認できる。<br><img src="./images/u1_serial_terminal_weite.png" width=40%><br>
 
-1. シリアルモニタのアイコンを押下する。<br>
-    <img src="./images/u1_serial_terminal_04.png" width=60%><br>
-
-1. シリアルモニタのシリアル通信速度を **9600baud** に変更する。<br>
-    <img src="./images/u1_serial_terminal_05.png" width=60%><br>
-
-1. シリアルモニタの出力を確認する。<br>
-    <img src="./images/u1_serial_terminal_06.png" width=60%><br>
-    > 確認: 1秒ごとに **test** と出力されればシリアルモニタの動作が期待通りであることが確認できる。<br>
+1. シリアルモニタを確認する。<br>
+    > 確認：手順 3. で入力した任意の文字列がシリアルモニタに出力されることが確認できる。<br>
+    <img src="./images/u1_serial_terminal_output.png" width=40%><br>
 
 ## 3. プロジェクト作成
 この章では、新規プロジェクトの作成手順、フォルダ・ファイル構成、主要な関数の役割について記述する。
