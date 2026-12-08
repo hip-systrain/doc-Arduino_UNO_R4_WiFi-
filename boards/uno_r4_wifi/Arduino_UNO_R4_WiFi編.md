@@ -822,30 +822,26 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
 
 ### 6.4 変数・メモリ・レジスタの確認
 この節では、デバッガによる変数・メモリ・レジスタの確認を行う。
-1. 書き込みをした際に Arduino IDE の画面下部の「出力」タブに出力されるメモリ使用量を確認する。<br>
-<img src="./images/u2_debug_memory.png" width=40%><br>
+1. 変数を確認したい箇所にブレークポイントを付与する("**6.3 ブレークポイント・ステップ実行**"の、手順 1 を参照)。
 
-2. 実行を止めたい行の行番号の左側を押下することで、ブレークポイントを付与する。<br>
-<img src="./images/u2_debug_breakpoint.png" width=40%><br>
-
-3. 画面左部の「デバッグ」タブにある「デバッグの開始」ボタンを押下する。<br>
+2. デバッグを開始する("**6.2 デバッグの開始**"の、手順を参照)。<br>
 <img src="./images/u2_debug_startdebugtub.png" width=40%><br>
 
-4. 画面左側の「デバッグ」タブから「変数」タブを押下する。<br>
+3. 画面左側の「デバッグ」タブから「変数」タブを押下する。<br>
 <img src="./images/u2_debug_variable.png" width=30%><br>
 
-5. 「変数」タブ内の「 Local 」タブを押下することで、実行中の関数内のローカル変数を確認する。<br>
+4. 「変数」タブ内の「 Local 」タブを押下することで、実行中の関数内のローカル変数を確認する。<br>
 <img src="./images/u2_debug_local.png" width=30%><br>
 
-6. 「変数」タブ内の「 Global 」タブを押下することで、グローバル変数を確認する。<br>
+5. 「変数」タブ内の「 Global 」タブを押下することで、グローバル変数を確認する。<br>
 <img src="./images/u2_debug_global.png" width=30%><br>
 
-7. 「変数」タブ内の「 Static 」タブを押下することで、 Static 変数を確認する。<br>
+6. 「変数」タブ内の「 Static 」タブを押下することで、 Static 変数を確認する。<br>
 <img src="./images/u2_debug_static.png" width=30%><br>
 
     > 注意：Arduino IDE 側の問題で Static 変数が表示されない場合がある。<br>その場合はウォッチ式に当該の変数を登録することで値を確認することができる。<br><img src="./images/u1_debug_static_watch.png" width=20%>
 
-8. 「変数」タブ内の「 Registers 」タブを押下することで、レジスタを確認する。<br>
+7. 「変数」タブ内の「 Registers 」タブを押下することで、CPUのレジスタを確認する。<br>
 <img src="./images/u2_debug_register.png" width=30%><br>
 
 > 確認：変数・メモリ・レジスタを確認することができる。<br>
