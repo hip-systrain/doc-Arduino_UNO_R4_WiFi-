@@ -246,33 +246,44 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
 <img src="./images/u1_serial_terminal_check.png" width=50%><br>
 
 ### 2.3 動作確認
-この節では、シリアルモニタの動作確認手順を記述する。
+この節では、Serial() 関数の説明と、シリアルモニタの動作確認手順を記述する。<br>
 
-1. 画面に表示されている setup() 関数の中に以下の関数を記述し、関数の()内の数字を手順 1. で選択した boud と同じ数字にする。<br>
-この関数でシリアル接続を開始することができる。<br>
-※boud を 9600 に設定した場合。
+**Serial.begin() 関数**<br>
+  シリアル通信を開始する。
 
+  ```c
+    ※boud を 9600 に設定した場合。
+    Serial.begin(9600);
+  ```
+
+  > 注意：選択した boud と関数の()内の数字が異なると、正常に出力されないため注意する。
+
+**Serial.print() 関数**<br>
+  シリアルモニタ上にメッセージを表示する。<br>
+  自動的に改行したい場合は、Serial.println() 関数を使用する。<br>
+
+  ```c
+  ※「 test 」と出力し改行する場合。
+    Serial.print("test\n");
+    又は
+    Serial.println("test");
+  ```
+
+以下にSerial() 関数を用いたシリアルモニタの動作確認手順を記述する。<br>
+
+1. スケッチを以下のように書き換える。
     ```c
-      Serial.begin(9600);
+    void setup() {
+      Serial.begin(9600);         // シリアル通信速度を9600bpsに設定
+    }
+    
+    void loop() {
+      static int count = 0;
+      delay(1000);                // 1秒間(1000ms)待つ
+      Serial.println(count,DEC);  // 変数countを出力する
+      count++;
+    }
     ```
-
-    <img src="./images/u1_serial_terminal_setup.png" width=60%><br>
-
-    > 注意：選択した boud と関数の()内の数字が異なると、正常に出力されないため注意する。
-
-1. 画面に表示されている loop() 関数の中に以下の関数を記述する。<br>
-この関数でシリアルモニタに出力することができる。<br>
-※「 test 」と出力し改行する場合。
-
-    ```c
-      Serial.print("test\n");
-    ```
-
-    <img src="./images/u1_serial_terminal_loop.png" width=60%><br>
-
-    > 注意： loop() 関数は繰り返し実行されているため、連続で出力されてしまう。<br>
-    　　　そのため、 Serial.print() 関数後に delay() 関数を入れることで出力を目視しやすくすることができる。<br>
-    　　　※delay() 関数は()内に数字を入れることで、その数字のミリ秒分実行を待機させることができる関数。
 
 1. 「検証」を押下する。<br>
     <img src="./images/u1_serial_terminal_02.png" width=60%><br>
@@ -283,7 +294,7 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
     > 確認: Arduino IDE の右下に「書き込み完了」と表示されれば書き込みが成功したことが確認できる。<br><img src="./images/u1_serial_terminal_weite.png" width=40%><br>
 
 1. シリアルモニタを確認する。<br>
-    > 確認：手順 3. で入力した任意の文字列がシリアルモニタに出力されることが確認できる。<br>
+    > 確認：シリアルモニタに 0 が出力され、その後 1 ずつインクリメントされた数が 1 秒ごとに出力されることが確認できる。<br>
     <img src="./images/u1_serial_terminal_output.png" width=40%><br>
 
 ## 3. プロジェクト作成
