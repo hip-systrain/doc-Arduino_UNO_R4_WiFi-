@@ -836,35 +836,122 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
 <img src="./images/u2_debug_stop.png" width=40%><br>
 
 ### 6.4 変数・メモリ・レジスタの確認
-この節では、デバッガによる変数・メモリ・レジスタの確認を行う。
-1. 書き込みをした際に Arduino IDE の画面下部の「出力」タブに出力されるメモリ使用量を確認する。<br>
-<img src="./images/u2_debug_memory.png" width=40%><br>
+この節では、デバッガを使用した変数・メモリ・レジスタの確認を行う。
 
-2. 実行を止めたい行の行番号の左側を押下することで、ブレークポイントを付与する。<br>
-<img src="./images/u2_debug_breakpoint.png" width=40%><br>
+#### 6.4.1 変数
+変数の確認を行う。<br>
+ここでは、変数タブから確認する方法とウォッチ式から確認する方法を記述する。<br>
 
-3. 画面左部の「デバッグ」タブにある「デバッグの開始」ボタンを押下する。<br>
-<img src="./images/u2_debug_startdebugtub.png" width=40%><br>
+#### 変数タブから確認する方法
+1. 変数を確認したい箇所にブレークポイントを付与する("**6.3 ブレークポイント・ステップ実行**"の、手順 1 を参照)。
 
-4. 画面左側の「デバッグ」タブから「変数」タブを押下する。<br>
+1. デバッグを開始する("**6.2 デバッグの開始**"の手順を参照)。<br>
+
+1. 画面左側の「デバッグ」タブから「変数」タブを押下する。<br>
 <img src="./images/u2_debug_variable.png" width=30%><br>
 
-5. 「変数」タブ内の「 Local 」タブを押下することで、実行中の関数内のローカル変数を確認する。<br>
+1. 「変数」タブ内の「 Local 」タブを押下する。<br>
+<img src="./images/u1_debug_local.png" width=30%><br>
+
+1. 「 Local 」タブ内に、実行中の関数内のローカル変数が表示されることを確認する。<br>
 <img src="./images/u2_debug_local.png" width=30%><br>
 
-6. 「変数」タブ内の「 Global 」タブを押下することで、グローバル変数を確認する。<br>
-<img src="./images/u2_debug_global.png" width=30%><br>
+1. 変数の値が変わる箇所まで実行を進める。<br>
+進め方は「続行」ボタンの押下かステップ実行を行う。<br>
+<img src="./images/u1_debug_rerun.png" width=30%><br>
 
-7. 「変数」タブ内の「 Static 」タブを押下することで、 Static 変数を確認する。<br>
-<img src="./images/u2_debug_static.png" width=30%><br>
+1. 再度「 Local 」タブを押下する。<br>
+<img src="./images/u1_debug_local.png" width=30%><br>
+    >確認：変数の値が変わっていることが確認できる。<br>
+    <img src="./images/u1_debug_change_local.png" width=25%><br>
 
-    > 注意：Arduino IDE 側の問題で Static 変数が表示されない場合がある。<br>その場合はウォッチ式に当該の変数を登録することで値を確認することができる。<br><img src="./images/u1_debug_static_watch.png" width=20%>
+    >注意：Global タブおよび Static タブには、 Arduino コアやライブラリ内部の変数などが表示され、ユーザーが宣言した変数は表示されない場合がある。
 
-8. 「変数」タブ内の「 Registers 」タブを押下することで、レジスタを確認する。<br>
-<img src="./images/u2_debug_register.png" width=30%><br>
+#### ウォッチ式から確認する方法
+変数タブに表示されない変数は、ウォッチ式に登録して確認することができる。<br>
+1. 画面左側の「デバッグ」タブから「ウォッチ式」タブを押下する。<br>
+<img src="./images/u1_debug_watch.png" width=30%><br>
 
-> 確認：変数・メモリ・レジスタを確認することができる。<br>
-> 注意：メモリを確認する際、出力タブが閉じている場合がある。その場合は再度書き込みを行うことで確認できる。
+1. 「 + 」ボタンを押下する。<br>
+<img src="./images/u1_debug_watch_plas.png" width=30%><br>
+
+1. 確認したい変数名を入力する。<br>
+<img src="./images/u1_debug_watch_input.png" width=40%><br>
+
+1. 「 OK 」ボタンを押下する。<br>
+<img src="./images/u1_debug_watch_ok1.png" width=40%><br>
+    >確認：ウォッチ式タブの中に入力した変数があることが確認できる。<br>
+    <img src="./images/u1_debug_watch_check.png" width=25%><br>
+
+1. 変数を確認したい箇所にブレークポイントを付与する("**6.3 ブレークポイント・ステップ実行**"の、手順 1 を参照)。
+
+1. デバッグを開始する("**6.2 デバッグの開始**"の手順を参照)。<br>
+
+1. 変数の値が変わる箇所まで実行を進める。<br>
+進め方は「続行」ボタンの押下かステップ実行を行う。<br>
+<img src="./images/u1_debug_watch_rerun.png" width=30%><br>
+    >確認：変数の値が変わっていることが確認できる。<br>
+    <img src="./images/u1_debug_watch_change.png" width=25%><br>
+
+#### 6.4.2 メモリ
+メモリ( RAM )の確認を行う。<br>
+ここでは、デバッグコンソールにコマンドを入力して確認する方法を記述する。
+1. メモリを確認したい箇所にブレークポイントを付与する("**6.3 ブレークポイント・ステップ実行**"の、手順 1 を参照)。
+
+1. デバッグを開始する("**6.2 デバッグの開始**"の手順を参照)。<br>
+
+1. デバッグコンソールの入力欄に以下のコマンドを入力することで、変数のアドレスを 16 進数で取得する。<br>
+※変数名の箇所にはアドレスを取得したい変数名を入力する。
+    ```
+    p/x &変数名
+    ```
+    <img src="./images/u1_debug_console_input1.png" width=60%><br>
+    >確認：指定した変数のアドレスが 16 進数で表示されることが確認できる。<br>
+    <img src="./images/u1_debug_addres_check.png" width=60%><br>
+    
+    >注意：CPU のレジスタに保持されている場合などで、アドレスが取得できないことがある。<br>
+
+1. デバッグコンソールの入力欄に以下のコマンドを入力することで、アドレスのメモリを表示する。<br>
+※アドレスの箇所には、前の手順で取得したメモリを確認したい変数のアドレスを入力する。
+    ```
+    x/4bx アドレス
+    ```
+    <img src="./images/u1_debug_console_input1.png" width=60%><br>
+    >確認：指定したアドレスのメモリが、 4 バイト分 16 進数で表示されることが確認できる。<br>
+    <img src="./images/u1_debug_memory_output1.png" width=60%><br>
+
+1. 変数の値が変わる箇所まで実行を進める。<br>
+進め方は「続行」ボタンの押下かステップ実行を行う。<br>
+<img src="./images/u1_debug_watch_rerun.png" width=30%><br>
+
+1. 再度メモリを確認する(本手順 3,4 を参照)。
+    >確認：メモリがの値が変わっていることが確認できる。<br>
+    <img src="./images/u1_debug_memory_change.png" width=60%><br>
+
+#### 6.4.3 レジスタ
+CPU のレジスタの確認を行う。<br>
+ここでは、デバッグコンソールにコマンドを入力して確認する方法を記述する。
+1. レジスタを確認したい箇所にブレークポイントを付与する("**6.3 ブレークポイント・ステップ実行**"の、手順 1 を参照)。
+
+1. デバッグを開始する("**6.2 デバッグの開始**"の手順を参照)。<br>
+
+1. デバッグコンソールの入力欄に以下のコマンドを入力することで、 CPU のレジスタ情報を取得する。<br>
+    ```
+    info registers
+    ```
+    <img src="./images/u1_debug_console_input1.png" width=60%><br>
+    >確認：CPU のレジスタ情報が表示されることが確認できる。<br>
+    <img src="./images/u1_debug_register.png" width=60%><br>
+    
+    >注意：CPU のレジスタに保持されている場合などで、アドレスが取得できないことがある。<br>
+
+1. 変数の値が変わる箇所まで実行を進める。<br>
+進め方は「続行」ボタンの押下かステップ実行を行う。<br>
+<img src="./images/u1_debug_watch_rerun.png" width=30%><br>
+
+1. 再度レジスタを確認する(本手順 3 を参照)。
+    >確認：レジスタの値が変わっていることが確認できる。<br>
+    <img src="./images/u1_debug_register_change.png" width=60%><br>
 
 ### 6.5 シリアル出力によるデバッグ
 この節では、シリアル出力によるデバッグを行う。<br>
