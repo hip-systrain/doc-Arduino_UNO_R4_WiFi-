@@ -770,31 +770,43 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
 
 ### 6.2 デバッグの開始
 この節では、 Arduino IDE のデバッガを使ったデバッグの開始を行う。
-1. Arduino IDE の画面上部の「スケッチ」タブを押下する。<br>
+> 注意：すでにデバッグを実行したいスケッチを開いてる場合は、手順 1,2,3 は必要ない。<br>
+1. 「ファイル」を押下する。<br>
+<img src="./images/u1_sketch_create_01.png" width=40%><br>
+
+2. 「スケッチブック」を押下する。<br>
+<img src="./images/u1_sketch_book_01.png" width=40%><br>
+
+3. デバッグを実施したいスケッチを押下する。<br>
+<img src="./images/u1_sketch_book_02.png" width=40%><br>
+
+> 確認：新しくタブが開き、デバッグを実施したいスケッチが開いていることが確認できる。<br>
+
+4. Arduino IDE の画面上部の「スケッチ」タブを押下する。<br>
 <img src="./images/u2_debug_sketch.png" width=40%><br>
 
-2. 「デバッグに最適化」を押下する。<br>
+5. 「デバッグに最適化」を押下する。<br>
 <img src="./images/u2_debug_optimaize.png" width=40%><br>
 
-3. 画面上部の「ツール」タブを押下する。<br>
+6. 画面上部の「ツール」タブを押下する。<br>
 <img src="./images/u2_debug_tool.png" width=40%><br>
 
-4. 「書き込み装置」を押下する。<br>
+7. 「書き込み装置」を押下する。<br>
 <img src="./images/u2_debug_programmer.png" width=40%><br>
 
-5. 「ARM CMSIS-DAP compatible」を押下する。<br>
+8. 「ARM CMSIS-DAP compatible」を押下する。<br>
 <img src="./images/u2_debug_ARMCMSIS-DAP.png" width=40%><br>
 
-6. 画面左上部の「検証」ボタンを押下する。<br>
+9. 画面左上部の「検証」ボタンを押下する。<br>
 <img src="./images/u2_debug_build.png" width=40%><br>
 
-7. 画面左上部の「書き込み」ボタンを押下する。<br>
+10. 画面左上部の「書き込み」ボタンを押下する。<br>
 <img src="./images/u2_debug_compile.png" width=40%><br>
 
-8. 画面左上部の「デバッグの開始」ボタンを押下する。<br>
+11. 画面左上部の「デバッグの開始」ボタンを押下する。<br>
 <img src="./images/u2_debug_startdebug.png" width=40%><br>
 
-9. 画面左部から「デバッグ」タブが開き、青丸の数字1がついていることを確認する。<br>
+12. 画面左部から「デバッグ」タブが開き、青丸の数字1がついていることを確認する。<br>
 <img src="./images/u2_debug_bluenum.png" width=40%><br>
 
 > 確認：画面左部のデバッグのアイコンに青丸の数字1がつき、デバッグが開始していることが確認できる。<br>
@@ -812,10 +824,12 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
 2. 画面左部の「デバッグ」タブにある「デバッグの開始」ボタンを押下する。<br>
 <img src="./images/u2_debug_startdebugtub.png" width=40%><br>
 
+> 確認：ブレークポイントを付与した箇所で実行が止まることが確認できる。<br>
+
 3. 画面左部の「デバッグ」タブから「ステップオーバー」ボタンを押下する。<br>
 <img src="./images/u2_debug_stepover.png" width=40%><br>
 
-> 確認：ブレークポイントを付与した箇所で実行が止まり、手順3.で次の行が実行されることが確認できる。<br>
+> 確認：手順2.で止まった所の次の行が実行されることが確認できる。<br>
 
 4. 画面左部の「デバッグ」タブにある「停止」ボタンを押下する。<br>
 <img src="./images/u2_debug_stop.png" width=40%><br>
