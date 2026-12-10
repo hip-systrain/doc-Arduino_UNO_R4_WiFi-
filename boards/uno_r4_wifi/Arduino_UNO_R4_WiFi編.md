@@ -245,12 +245,12 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
     <img src="./images/u1_serial_terminal_monitor_2.png" width=60%><br>
 
 1. 赤線で囲った箇所を押下する。<br>
-    <img src="./images/u1_serial_terminal_boud_2.png" width=60%><br>
+    <img src="./images/u1_serial_terminal_baud.png" width=60%><br>
 
-1. boud を選択する。<br>
+1. 設定したい baud を選択する。<br>
     <img src="./images/u1_serial_terminal_choice.png" width=60%><br>
 
-    >確認：選択した boud が表示されていることが確認できる。<br>
+    >確認：選択した baud が表示されていることが確認できる。<br>
 <img src="./images/u1_serial_terminal_check.png" width=50%><br>
 
 ### 2.3 動作確認
@@ -260,11 +260,11 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
   シリアル通信を開始する。
 
   ```c
-    ※boud を 9600 に設定した場合。
+    ※baud を 9600 に設定した場合。
     Serial.begin(9600);
   ```
 
-  > 注意：選択した boud と関数の()内の数字が異なると、正常に出力されないため注意する。
+  > 注意：選択した baud と関数の()内の数字が異なると、正常に出力されないため注意する。
 
 **Serial.print() 関数**<br>
   シリアルモニタ上にメッセージを表示する。<br>
@@ -301,7 +301,7 @@ Serial() 関数の説明を踏まえ、以下のコードを例としてシリ�
     <img src="./images/u1_serial_terminal_03.png" width=60%><br>
     > 確認: Arduino IDE の右下に「書き込み完了」と表示されれば書き込みが成功したことが確認できる。<br><img src="./images/u1_serial_terminal_weite.png" width=40%><br>
 
-1. シリアルモニタを確認する。<br>
+1. 書き込み完了後に表示されたシリアルモニタを確認する。<br>
     > 確認：シリアルモニタに 0 が出力され、その後 1 ずつインクリメントされた数が 1 秒ごとに出力されることが確認できる。<br>
     <img src="./images/u1_serial_terminal_output.png" width=40%><br>
 
