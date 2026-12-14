@@ -1095,7 +1095,7 @@ Serial.print 関数（シリアルモニタにデータを出力する関数）�
 8. シリアルモニタにデバッグ文が表示されることを確認する。<br>
 <img src="./images/u2_debug_serialoutput.png" width=40%><br>
 
-> 確認：シリアルモニタに「start setup」「create ButtonTask」「create LedTask」「start ButtonTask」「start LedTask」が表示され、その後ボタンを押下するたびに「blink_mode」の値が1と0で切り替わることが確認できる。
+> 確認：シリアルモニタに「start setup」「create ButtonTask」「create LedTask」「start ButtonTask」「start LedTask」が出力され、その後ボタンを押下するたびに"blinkMode FAST_BLINK"と"blinkMode SLOW_BLINK"が交互に出力されることが確認できる。
 
 ## 7. トラブルシューティング
 
