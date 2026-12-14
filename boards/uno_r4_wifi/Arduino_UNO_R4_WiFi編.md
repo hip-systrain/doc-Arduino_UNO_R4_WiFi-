@@ -255,56 +255,7 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
 <img src="./images/u1_serial_terminal_check.png" width=50%><br>
 
 ### 2.3 動作確認
-この節では、Serial() 関数の説明と、シリアルモニタの動作確認手順を記述する。<br>
-
-**Serial.begin() 関数**<br>
-  シリアル通信を開始する。
-
-  ```c
-    ※baud を 9600 に設定した場合。
-    Serial.begin(9600);
-  ```
-
-  > 注意：選択した baud と関数の()内の数字が異なると、正常に出力されないため注意する。
-
-**Serial.print() 関数**<br>
-  シリアルモニタ上にメッセージを表示する。<br>
-  自動的に改行したい場合は、Serial.println() 関数を使用する。<br>
-
-  ```c
-  ※「 test 」と出力し改行する場合。
-    Serial.print("test\n");
-    又は
-    Serial.println("test");
-  ```
-
-Serial() 関数の説明を踏まえ、以下のコードを例としてシリアルモニタの動作確認手順を記述する。<br>
-
-1. スケッチを以下のように書き換える。
-    ```c
-    void setup() {
-      Serial.begin(9600);         // シリアル通信速度を9600bpsに設定
-    }
-    
-    void loop() {
-      static int count = 0;
-      delay(1000);                // 1秒間(1000ms)待つ
-      Serial.println(count,DEC);  // 変数countを出力する
-      count++;
-    }
-    ```
-
-1. 「検証」を押下する。<br>
-    <img src="./images/u1_serial_terminal_02.png" width=60%><br>
-    > 確認: Arduino IDE の右下に「コンパイル完了」と表示されれば検証が成功したことが確認できる。<br><img src="./images/u1_serial_terminal_build.png" width=40%><br>
-
-1. 「書き込み」を押下する。<br>
-    <img src="./images/u1_serial_terminal_03.png" width=60%><br>
-    > 確認: Arduino IDE の右下に「書き込み完了」と表示されれば書き込みが成功したことが確認できる。<br><img src="./images/u1_serial_terminal_weite.png" width=40%><br>
-
-1. 書き込み完了後に表示されたシリアルモニタを確認する。<br>
-    > 確認：シリアルモニタに 0 が出力され、その後 1 ずつインクリメントされた数が 1 秒ごとに出力されることが確認できる。<br>
-    <img src="./images/u1_serial_terminal_output.png" width=40%><br>
+[4.3 題材 3 : UART 出力](#43-題材3uart出力)の実施をもってシリアル通信の動作確認とするため、この節では動作確認を行う必要はない。
 
 ## 3. プロジェクト作成
 この章では、新規プロジェクトの作成手順、フォルダ・ファイル構成、主要な関数の役割について記述する。
