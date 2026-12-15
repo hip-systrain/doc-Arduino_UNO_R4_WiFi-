@@ -391,6 +391,10 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
       ```c
       const int buttonPin = D2;         // ボタン入力を受け付けるピン番号
       const int ledPin = LED_BUILTIN;   // ボードに標準搭載されているLEDのピン番号
+      const int LED_OFF = 0;            // LEDが消灯する状態
+      const int LED_ON = 1;             // LEDが点灯する状態
+      const int BUTTON_OFF = 1;         // ボタンが押下されていない状態
+      const int BUTTON_ON = 0;          // ボタンが押下されている状態
       
       void setup() {
         pinMode(buttonPin, INPUT_PULLUP);   // D2を入力モード(内部プルアップ抵抗有効)に設定
@@ -398,11 +402,11 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
       }
       
       void loop() {
-        if(digitalRead(buttonPin) == LOW) {   // ボタンが押下されている
-          digitalWrite(ledPin, HIGH);         // LEDを点灯(HIGHは電圧を5Vにする)  
+        if(digitalRead(buttonPin) == BUTTON_ON) {   // ボタンが押下されている
+          digitalWrite(ledPin, LED_ON);         // LEDを点灯(LED_ONは電圧を5Vにする)
         }
         else {                                // ボタンが押下されていない
-          digitalWrite(ledPin, LOW);          // LEDを消灯(LOWは電圧を0Vにする)
+          digitalWrite(ledPin, LED_OFF);          // LEDを消灯(LED_OFFは電圧を0Vにする)
         }
       }
       ```
@@ -434,22 +438,26 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
 
   1. スケッチを次のコードに書き換える。<br>
       ```c
-      const int buttonPin = D2;     // ボタン入力を受け付けるピン番号
-      int buttonState = HIGH;       // 今のボタンの状態
-      int lastButtonState = HIGH;   // 前回のボタンの状態
-      int pushCount = 0;            // ボタンが押下された回数のカウント
+      const int buttonPin = D2;           // ボタン入力を受け付けるピン番号
+      const int BUTTON_OFF = 1;           // ボタンが押下されていない状態
+      const int BUTTON_ON = 0;            // ボタンが押下されている状態
+      const int SERIAL_SPEED = 9600;    // シリアル通信速度
+
+      int buttonState = BUTTON_OFF;       // 今のボタンの状態
+      int lastButtonState = BUTTON_OFF;   // 前回のボタンの状態
+      int pushCount = 0;                  // ボタンが押下された回数のカウント
 
       void setup() {
-        Serial.begin(9600);                 // シリアル通信速度を9600bpsに設定
+        Serial.begin(SERIAL_SPEED);         // シリアル通信速度を9600bpsに設定
         pinMode(buttonPin, INPUT_PULLUP);   // 押下していないときの状態をLOWに固定
       }
 
       void loop() {
         buttonState = digitalRead(buttonPin);       // ボタン入力を受け付ける
-        if(buttonState == LOW){                     // ボタンが押下されているなら
+        if(buttonState == BUTTON_ON){               // ボタンが押下されているなら
           if(buttonState != lastButtonState){       // ボタンの状態が前回と異なるなら
             pushCount++;                            // pushCountを+1する
-            Serial.print("ボタンを押した回数： ");    // "ボタンを押下した回数： "という文字列をシリアル出力する
+            Serial.print("ボタンを押した回数 : ");   // "ボタンを押下した回数： "という文字列をシリアル出力する
             Serial.println(pushCount, DEC);         // pushCountを10進数でシリアル出力する
           }
         }
@@ -481,29 +489,32 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
   1. スケッチを次のコードに書き換える。<br>
       ```c
       #include <FspTimer.h>   // タイマ割り込みに必要
-      
+
       const int ledPin = LED_BUILTIN;   // ボードに標準搭載されているLEDのピン番号
+      const int LED_OFF = 0;            // LEDが消灯する状態
+      const int LED_ON = 1;             // LEDが点灯する状態
+
       bool interrupt = false;           // 割り込みフラグ
-      
+
       FspTimer timer;   // FspTimerクラスのオブジェクト化
-      
+
       void timerCallback(timer_callback_args_t *p_args)   // タイマ割り込みのコールバック関数
       {
         interrupt = true;   // 割り込みフラグをtrue
       }
-      
+
       void setup() {
         pinMode(ledPin, OUTPUT);    // LED_BUILTINを出力モードに設定
-      
+
         uint8_t timerType;      // タイマの種類
         int8_t timerChannel;    // タイマのチャンネル番号
         bool result;            // 各処理の成功・失敗
-      
+
         timerChannel = FspTimer::get_available_timer(timerType);    // 使用可能なタイマとチャンネル番号を取得
         if (timerChannel < 0) {                                     // 取得失敗
           return;
         }
-      
+
         result = timer.begin(       // タイマ設定(1秒周期で動作)
             TIMER_MODE_PERIODIC,    // 周期的に動作するモード
             timerType,              // 使用するタイマの種類
@@ -512,7 +523,7 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
             50.0,                   // デューティ比
             timerCallback           // 割り込み時に呼び出す関数
         );
-      
+
         if (result == false) {    // 取得失敗
           return;
         }
@@ -526,22 +537,22 @@ Arduino IDE にはシリアルターミナルである、**シリアルモニタ
         if (result == false) {    // オープン失敗
           return;
         }
-      
+
         result = timer.start();   // タイマ開始
         if (result == false) {    // 開始失敗
           return;
         }
       }
-      
+
       void loop() {
         if (interrupt) {        // タイマ割り込み発生
           interrupt = false;    // 割り込みフラグをfalse
-      
-          if(digitalRead(ledPin) == HIGH) {   // LEDが点灯している
-            digitalWrite(ledPin, LOW);        // LEDを消灯(LOWは電圧を0Vにする)
+
+          if(digitalRead(ledPin) == LED_ON) {   // LEDが点灯している
+            digitalWrite(ledPin, LED_OFF);        // LEDを消灯(LED_OFFは電圧を0Vにする)
           }
           else {                          // LEDが消灯している
-            digitalWrite(ledPin, HIGH);   // LEDを点灯(HIGHは電圧を5Vにする)
+            digitalWrite(ledPin, LED_ON);   // LEDを点灯(LED_ONは電圧を5Vにする)
           }
         }
       }
@@ -582,12 +593,20 @@ Arduino UNO R4 Boards のボードパッケージには FreeRTOS がすでに入
 
       const int ledPin = LED_BUILTIN;   // ボードに標準搭載されているLEDのピン番号
       const int buttonPin = D2;         // ボタン入力を受け付けるピン番号
+      const int LED_OFF = 0;            // LEDが消灯する状態
+      const int LED_ON = 1;             // LEDが点灯する状態
+      const int BUTTON_OFF = 1;         // ボタンが押下されていない状態
+      const int BUTTON_ON = 0;          // ボタンが押下されている状態
+      const int SERIAL_SPEED = 9600;    // シリアル通信速度
+      const int DELAY_TIME = 500;       // 遅延時間
+      const int CHATTER_TIME = 10;      // チャタリング抑制時間
+
       int buttonState = HIGH;           // 今のボタンの状態
       int lastButtonState = HIGH;       // 前回のボタンの状態
       int pushCount = 0;                // ボタンが押下された回数のカウント
 
       void setup() {
-        Serial.begin(9600);                 // シリアル通信速度を9600bpsに設定
+        Serial.begin(SERIAL_SPEED);         // シリアル通信速度を9600bpsに設定
         pinMode(buttonPin, INPUT_PULLUP);   // D2を入力モード(内部プルアップ抵抗有効)に設定
         pinMode(ledPin, OUTPUT);            // LED_BUILTINを出力モードに設定
 
@@ -618,25 +637,25 @@ Arduino UNO R4 Boards のボードパッケージには FreeRTOS がすでに入
 
       void LedTask(void *pvParameters) {
         while(1){
-          digitalWrite(ledPin, HIGH);    // LEDを点灯(HIGHは電圧を5Vにする)   
-          delay(500);                    // 0.5秒間(500ms)待つ
-          digitalWrite(ledPin, LOW);     // LEDを消灯(LOWは電圧を0Vにする)
-          delay(500);                    // 0.5秒間(500ms)待つ
+          digitalWrite(ledPin, LED_ON);  // LEDを点灯(LED_ONは電圧を5Vにする)
+          delay(DELAY_TIME);             // 0.5秒間(500ms)待つ
+          digitalWrite(ledPin, LED_OFF); // LEDを消灯(LED_OFFは電圧を0Vにする)
+          delay(DELAY_TIME);             // 0.5秒間(500ms)待つ
         }
       }
 
       void ButtonTask(void *pvParameters) {
         while(1){
           buttonState = digitalRead(buttonPin);         // ボタン入力を受け付ける
-            if(buttonState == LOW){                     // ボタンが押下されているなら
+            if(buttonState == BUTTON_ON){               // ボタンが押下されているなら
               if(buttonState != lastButtonState){       // ボタンの状態が前回と異なるなら
                 pushCount++;                            // pushCountを+1する
-                Serial.print("ボタンを押した回数： ");    // "ボタンを押下した回数： "という文字列をシリアル出力する
+                Serial.print("ボタンを押した回数： ");   // "ボタンを押下した回数： "という文字列をシリアル出力する
                 Serial.println(pushCount, DEC);         // pushCountを10進数でシリアル出力する
               }
             }
           lastButtonState = buttonState;              // 前回のボタン状態を保持
-          delay(10);                                  // ボタンのチャタリング対策として0.01秒間(10ms)待つ
+          delay(CHATTER_TIME);                        // ボタンのチャタリング対策として0.01秒間(10ms)待つ
         }
       }
       ```
@@ -665,23 +684,27 @@ Arduino UNO R4 Boards のボードパッケージには FreeRTOS がすでに入
   1. スケッチを次のコードに書き換える。<br>
       ```c
       #include <Arduino_FreeRTOS.h>    // FreeRTOSを使うために必要
-      
+
       QueueHandle_t blinkQueue;    // キューのハンドルを取得
-      
+
       void ButtonTask(void *pvParameters);    // ButtonTask関数の宣言
       void LedTask(void *pvParameters);       // LedTask関数の宣言
-      
+
       const int buttonPin = D2;         // ボタン入力を受け付けるピン番号
       const int ledPin = LED_BUILTIN;   // ボードに標準搭載されているLEDのピン番号
+      const int LED_OFF = 0;            // LEDが消灯する状態
+      const int LED_ON = 1;             // LEDが点灯する状態
+      const int BUTTON_OFF = 1;         // ボタンが押下されていない状態
+      const int BUTTON_ON = 0;          // ボタンが押下されている状態
       const int SLOW_BLINK = 0;         // 遅い点滅間隔
       const int FAST_BLINK = 1;         // 早い点滅間隔
-      
+
       void setup() {
         blinkQueue = xQueueCreate(1, sizeof(int));   // int型が1つ入るキューを作成
-      
+
         pinMode(buttonPin, INPUT_PULLUP);   // D2を入力モード(内部プルアップ抵抗有効)に設定
         pinMode(ledPin, OUTPUT);            // LED_BUILTINを出力モードに設定
-      
+
         xTaskCreate(      // タスクを作る
           ButtonTask,     // 関数名を指定
           "ButtonTask",   // タスクの名前
@@ -690,7 +713,7 @@ Arduino UNO R4 Boards のボードパッケージには FreeRTOS がすでに入
           2,              // タスクの優先度
           NULL            // 作成したハンドルの格納場所
         );
-      
+
         xTaskCreate(      // タスクを作る
           LedTask,        // 関数名を指定
           "LedTask",      // タスクの名前
@@ -699,56 +722,56 @@ Arduino UNO R4 Boards のボードパッケージには FreeRTOS がすでに入
           1,              // タスクの優先度
           NULL            // 作成したハンドルの格納場所
         );  
-      
+
         vTaskStartScheduler();    // タスクを実行
       }
-      
+
       void loop(){
           // 使用しない
       }
-      
+
       void ButtonTask(void *pvParameters){    // ボタンの押下でLEDの点滅間隔を変更する関数
-        int buttonState = HIGH;       // 今のボタンの状態
-        int lastButtonState = HIGH;   // 前回のボタンの状態
-        int blinkMode = SLOW_BLINK;           // 点滅間隔
-      
+        int buttonState = BUTTON_OFF;       // 今のボタンの状態
+        int lastButtonState = BUTTON_OFF;   // 前回のボタンの状態
+        int blinkMode = SLOW_BLINK;         // 点滅間隔
+
         while(1){
           buttonState = digitalRead(buttonPin);   // ボタンの状態を取得
-            if(buttonState == LOW){                 // ボタンが押下されていたら
-              if(lastButtonState == HIGH){          // 前回のボタンの状態がHIGHだったら
-                if(blinkMode == SLOW_BLINK){                // 点滅の間隔を切り替える
-                  blinkMode = FAST_BLINK;                   // 前回がSLOW_BLINKだったらFAST_BLINKに切り替え
+            if(buttonState == BUTTON_ON){                 // ボタンが押下されていたら
+              if(lastButtonState == BUTTON_OFF){          // 前回のボタンの状態が押下されていない状態だったら
+                if(blinkMode == SLOW_BLINK){              // 点滅の間隔を切り替える
+                  blinkMode = FAST_BLINK;                 // 前回がSLOW_BLINKだったらFAST_BLINKに切り替え
                 }else{
-                  blinkMode = SLOW_BLINK;                   // 前回がFAST_BLINKだったらSLOW_BLINKに切り替え
+                  blinkMode = SLOW_BLINK;                 // 前回がFAST_BLINKだったらSLOW_BLINKに切り替え
                 }
               }
             }
-      
+
           xQueueSend(blinkQueue, &blinkMode, 0);   // 点滅間隔を送る
           lastButtonState = buttonState;            // 今回のボタンの状態を保持
-      
+
           vTaskDelay(pdMS_TO_TICKS(10));    // タスクを待ち状態にする
         }
       }
-      
+
       void LedTask(void *pvParameters){   // LEDを点滅させる関数
         int blinkMode = SLOW_BLINK;     // 点滅間隔
         int ledTime = 500;     // 点灯と消灯の時間
-        int ledState = LOW;    // LEDの状態
-      
+        int ledState = LED_OFF;    // LEDの状態
+
         while(1){
           xQueueReceive(blinkQueue, &blinkMode, 0);    // 送られた点滅間隔を受け取る
-      
+
           if (blinkMode == SLOW_BLINK){     // 受け取った点滅間隔から待ち時間を定める
             ledTime = 500;         // 点滅間隔がSLOW_BLINKなら500ミリ秒
           }else{
             ledTime = 100;         // 点滅間隔がFAST_BLINKなら100ミリ秒
           }
-      
-          if (ledState == HIGH){   // LEDの状態を切り替える
-            ledState = LOW;        // 前回がHIGHならLOWに切り替え
+
+          if (ledState == LED_ON){   // LEDの状態を切り替える
+            ledState = LED_OFF;      // 前回が点灯なら消灯に切り替え
           }else{
-            ledState = HIGH;       // 前回がLOWならHIGHに切り替え
+            ledState = LED_ON;       // 前回が消灯なら点灯に切り替え
           }
           
           digitalWrite(ledPin, ledState);        // LEDを点灯消灯させる
@@ -975,12 +998,18 @@ Serial.print 関数（シリアルモニタにデータを出力する関数）�
 
       const int buttonPin = D2;         // ボタン入力を受け付けるピン番号
       const int ledPin = LED_BUILTIN;   // ボードに標準搭載されているLEDのピン番号
+      const int LED_OFF = 0;            // LEDが消灯する状態
+      const int LED_ON = 1;             // LEDが点灯する状態
+      const int BUTTON_OFF = 1;         // ボタンが押下されていない状態
+      const int BUTTON_ON = 0;          // ボタンが押下されている状態
       const int SLOW_BLINK = 0;         // 遅い点滅感覚
       const int FAST_BLINK = 1;         // 早い点滅感覚
+      const int SERIAL_SPEED = 9600;    // シリアル通信速度
+      const int DELAY_TIME = 1000;       // 遅延時間
 
       void setup() {
-        Serial.begin(9600);               // シリアル通信速度を9600bpsに設定
-        delay(1000);                       // シリアル通信の接続を1秒間(1000ms)待つ
+        Serial.begin(SERIAL_SPEED);       // シリアル通信速度を9600bpsに設定
+        delay(DELAY_TIME);                // シリアル通信の接続を1秒間(1000ms)待つ
         Serial.println("start setup");    // デバッグ文
 
         blinkQueue = xQueueCreate(1, sizeof(int));   // int型が1つ入るキューを作成
@@ -1020,14 +1049,14 @@ Serial.print 関数（シリアルモニタにデータを出力する関数）�
       void ButtonTask(void *pvParameters){    // ボタンの押下でLEDの点滅間隔を変更する関数
         Serial.println("start ButtonTask");   // デバッグ文
 
-        int buttonState = HIGH;       // 今のボタンの状態
-        int lastButtonState = HIGH;   // 前回のボタンの状態
+        int buttonState = BUTTON_OFF;       // 今のボタンの状態
+        int lastButtonState = BUTTON_OFF;   // 前回のボタンの状態
         int blinkMode = SLOW_BLINK;           // 点滅間隔
 
         while(1){
           buttonState = digitalRead(buttonPin);   // ボタンの状態を取得
-            if(buttonState == LOW){                 // ボタンが押下されていたら
-              if(lastButtonState == HIGH){          // 前回のボタンの状態がHIGHだったら
+            if(buttonState == BUTTON_ON){                 // ボタンが押下されていたら
+              if(lastButtonState == BUTTON_OFF){          // 前回のボタンの状態がHIGHだったら
                 if(blinkMode == SLOW_BLINK){                // 点滅の間隔を切り替える
                   blinkMode = FAST_BLINK;                   // 前回がSLOW_BLINKだったらFAST_BLINKに切り替え
                   Serial.println("blinkMode FAST_BLINK");   // デバッグ文
@@ -1046,11 +1075,11 @@ Serial.print 関数（シリアルモニタにデータを出力する関数）�
       }
 
       void LedTask(void *pvParameters){   // LEDを点滅させる関数
-        Serial.println("start ButtonTask");   // デバッグ文
+        Serial.println("start LedTask");   // デバッグ文
 
         int blinkMode = SLOW_BLINK;     // 点滅間隔
         int ledTime = 500;     // 点灯と消灯の時間
-        int ledState = LOW;    // LEDの状態
+        int ledState = LED_OFF;    // LEDの状態
 
         while(1){
           xQueueReceive(blinkQueue, &blinkMode, 0);    // 送られた点滅間隔を受け取る
@@ -1061,10 +1090,10 @@ Serial.print 関数（シリアルモニタにデータを出力する関数）�
             ledTime = 100;         // 点滅間隔がFAST_BLINKなら100ミリ秒
           }
 
-          if (ledState == HIGH){   // LEDの状態を切り替える
-            ledState = LOW;        // 前回がHIGHならLOWに切り替え
+          if (ledState == LED_ON){   // LEDの状態を切り替える
+            ledState = LED_OFF;      // 前回が点灯なら消灯に切り替え
           }else{
-            ledState = HIGH;       // 前回がLOWならHIGHに切り替え
+            ledState = LED_ON;       // 前回が消灯なら点灯に切り替え
           }
 
           digitalWrite(ledPin, ledState);        // LEDを点灯消灯させる
