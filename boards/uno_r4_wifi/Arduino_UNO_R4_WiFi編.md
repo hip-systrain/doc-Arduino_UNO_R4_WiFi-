@@ -226,7 +226,7 @@ C++ の基礎知識を有していること。<br>
     <img src="./images/u1_install_check_04.png" width=40%><br>
     > 確認:一覧に「Arduino IDE」があれば、Arduino IDE のインストールが成功したことが確認できる。<br>
 
-1. 開発 PC の USB ポートに Arduino UNO R4 WiFi を接続する。<br>
+1. 開発 PC の USB ポートに Arduino UNO R4 WiFi を USB ケーブルを用いて接続する。<br>
 
 1. Arduino IDE を起動する。<br>
     <img src="./images/u1_install_check_05.png" width=60%><br>
