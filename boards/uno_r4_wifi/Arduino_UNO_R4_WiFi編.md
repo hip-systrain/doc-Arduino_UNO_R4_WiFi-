@@ -145,7 +145,7 @@ C++ の基礎知識を有していること。<br>
 
 ### 1.1 ツールのインストール
 この節では、Arduino IDE のインストール手順を記述する。<br>
-また、この手順は 2026 年 12 月 10 日時点の最新のバージョンである Arduino IDE 2.3.11 での手順である。<br>
+また、この手順は 2026 年 12 月 15 日時点の最新のバージョンである Arduino IDE 2.3.11 での手順である。<br>
 
 1. Arduino IDE のダウンロードページ (https://www.arduino.cc/en/software/) へアクセスする。<br>
 
@@ -212,6 +212,7 @@ C++ の基礎知識を有していること。<br>
     <img src="./images/u1_driver_install_12.png" width=60%><br>
 
 1. フィルタで表示された 「Arduino UNO R4 Boards」 の下にある 「インストール」 を押下する。<br>
+インストールするバージョンは 2026 年 12 月 15 日時点の最新のバージョンである 1.6.0 以上を選択する。<br>
     <img src="./images/u1_driver_install_13.png" width=60%><br>
 
 1. Arduino ユニバーサル シリアル バス デバイス (発行元: Arduino SA ) のインストール確認画面が表示された場合、「インストール」 を押下してインストールする。<br>
@@ -238,6 +239,13 @@ C++ の基礎知識を有していること。<br>
 
 1. Arduino IDE を起動する。<br>
     <img src="./images/u1_install_check_05.png" width=60%><br>
+
+1. 「ボードを選択」を押下する。<br>
+    <img src="./images/u1_install_check_boards.png" width=60%><br>
+
+1. 「Arduino UNO R4 WiFi」を押下する。<br>
+    <img src="./images/u1_install_check_choice.png" width=60%><br>
+    >注意：ポートは USB ケーブルで接続している COM が出るため、画像と異なる COM 番号でも問題ない。
 
 1. 「ツール」 を押下する。<br>
     <img src="./images/u1_install_check_06.png" width=60%><br>
