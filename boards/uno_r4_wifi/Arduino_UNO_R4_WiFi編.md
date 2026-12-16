@@ -882,8 +882,7 @@ Arduino UNO R4 Boards のボードパッケージには FreeRTOS がすでに入
 1. 「 Local 」タブ内に、実行中の関数内のローカル変数が表示されることを確認する。<br>
 <img src="./images/u2_debug_local.png" width=30%><br>
 
-1. 変数の値が変わる箇所まで実行を進める。<br>
-ここではタクトスイッチを押下しながら「続行」ボタンを押下する。<br>
+1. タクトスイッチを押下しながら「続行」ボタンを押下する。<br>
 <img src="./images/u1_debug_rerun.png" width=30%><br>
     >注意:手順 6 実行後、「 Local 」タブが閉じない場合は、もう一度タクトスイッチを押下しながら「続行」ボタンを押下する。
 
@@ -916,8 +915,7 @@ Arduino UNO R4 Boards のボードパッケージには FreeRTOS がすでに入
 
 1. デバッグを開始する("**6.2 デバッグの開始**"の手順を参照)。<br>
 
-1. 変数の値が変わる箇所まで実行を進める。<br>
-ここではタクトスイッチを押下しながら「続行」ボタンを押下する。<br>
+1. タクトスイッチを押下しながら「続行」ボタンを押下する。<br>
 <img src="./images/u1_debug_watch_rerun.png" width=30%><br>
     >確認：変数の値が変わっていることが確認できる。<br>
     <img src="./images/u1_debug_watch_change.png" width=25%><br>
@@ -950,8 +948,7 @@ Arduino UNO R4 Boards のボードパッケージには FreeRTOS がすでに入
     >確認：指定したアドレスのメモリが、 4 バイト分 16 進数で表示されることが確認できる。<br>
     <img src="./images/u1_debug_memory_output1.png" width=60%><br>
 
-1. メモリの値が変わる箇所まで実行を進める。<br>
-ここではタクトスイッチを押下しながら「続行」ボタンを押下する。<br>
+1. タクトスイッチを押下しながら「続行」ボタンを押下する。<br>
 <img src="./images/u1_debug_watch_rerun.png" width=30%><br>
 
 1. 再度メモリを確認する(本手順 3,4 を参照)。
@@ -973,8 +970,7 @@ CPU のレジスタの確認を行う。<br>
     >確認：CPU のレジスタ情報が表示されることが確認できる。<br>
     <img src="./images/u1_debug_register.png" width=60%><br>
 
-1. レジスタの値が変わる箇所まで実行を進める。<br>
-ここではタクトスイッチを押下しながら「続行」ボタンを押下する。<br>
+1. タクトスイッチを押下しながら「続行」ボタンを押下する。<br>
 <img src="./images/u1_debug_watch_rerun.png" width=30%><br>
 
 1. 再度レジスタを確認する(本手順 3 を参照)。
